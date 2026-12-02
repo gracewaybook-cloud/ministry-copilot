@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#321f25">
+<meta name="description" content="설교 준비 프롬프트, 목회 컨텐츠 스튜디오, 목회 에이전트 스튜디오를 한곳에서 여는 목회 코파일럿 스튜디오">
+<title>목회 코파일럿 스튜디오</title>
+<link rel="stylesheet" href="style.css?v=support-note">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<script src="install.js?v=chrome" defer></script>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+<header class="shell masthead">
+  <a class="brand" href="./">
+    <img src="code-word-lab-logo.webp" alt="" width="64" height="48">
+    CODE &amp; WORD LAB
+  </a>
+  <div class="banner-info">
+  <dl class="banner-contact">
+    <div><dt>문의 이메일</dt><dd><a href="mailto:leewha1207@gmail.com">leewha1207@gmail.com</a></dd></div>
+    <div><dt>후원계좌</dt><dd>카카오뱅크 3333197715260</dd></div>
+  </dl>
+  <p class="support-note">Code&amp;Word Lab 사역에 후원해 주시면 더 많은 분들이 함께할 수 있습니다.</p>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero" aria-labelledby="title">
+    <h1 id="title">목회 코파일럿 스튜디오</h1>
+    <p class="english-title" lang="en">Ministry Copilot Studio</p>
+    <p>설교 준비부터 목회 콘텐츠 제작과 성경 연구까지, 필요한 도구를 열어 보세요.</p>
+    <div class="install-row">
+      <button class="install-button" id="install-button" type="button" aria-describedby="install-status">바탕화면 바로가기</button>
+      <span id="install-status" role="status">Chrome에서 설치하면 Chrome 앱으로 바로 실행할 수 있습니다.</span>
+    </div>
+  </section>
+  <section class="portals" aria-label="연결된 사이트">
+    <a class="portal" href="https://sermon-prompt-hub.leewha1207.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-describedby="sermon-desc">
+      <span class="portal-top"><span class="portal-label">설교 준비</span></span>
+      <h2>설교 준비 프롬프트</h2>
+      <p id="sermon-desc">설교 준비를 위한 본문 연구와 메시지 구성, 예화 찾기, 성경공부 교재 제작을 위한 프롬프트를 제공합니다.</p>
+    </a>
+    <a class="portal" href="https://graceway-content-studio.gracewaybook.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-describedby="content-desc">
+      <span class="portal-top"><span class="portal-label">사역 자료 제작</span></span>
+      <h2>목회 컨텐츠 스튜디오</h2>
+      <p id="content-desc">목회 사역을 위한 삽화, 묵상카드, 인포그래픽, 포스터, 슬라이드 제작을 돕습니다.</p>
+    </a>
+    <a class="portal" href="https://graceway-bible-launcher.gracewaybook.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-describedby="studio-desc">
+      <span class="portal-top"><span class="portal-label">성경 연구와 말씀기도</span></span>
+      <h2>목회 에이전트 스튜디오</h2>
+      <p id="studio-desc">성경지리, 성경개관, 성경인물, 4단계 말씀기도를 AI에이전트를 통해 슬라이드와 인포그래픽, 강의안을 제작합니다</p>
+    </a>
+  </section>
+</main>
+<dialog id="install-guide" aria-labelledby="install-guide-title">
+  <h2 id="install-guide-title">바탕화면에 추가하기</h2>
+  <p id="install-instructions"></p>
+  <form method="dialog"><button class="install-button" type="submit">확인</button></form>
+</dialog>
+</body>
+</html>
