@@ -2,7 +2,7 @@
 
 목회코파일럿 스튜디오 사이트
 
-기존 목회 코파일럿 스튜디오를 첫 화면으로 사용하는 Code&Word Lab의 Cloudflare Workers 프로젝트입니다. 첫 화면과 이미지, 바로가기 설치 기능은 `public/`에 들어 있습니다. 콘텐츠 스튜디오는 `/content/`, 에이전트 스튜디오는 `/agents/`에서 열립니다. 설교 준비 프롬프트 카드는 기존 사이트 주소로 연결합니다.
+기존 목회 코파일럿 스튜디오를 첫 화면으로 사용하는 Code&Word Lab의 Cloudflare Workers 프로젝트입니다. 첫 화면과 이미지, 바로가기 설치 기능은 `public/`에 들어 있습니다. 설교 준비 프롬프트는 `/sermon/`, 콘텐츠 스튜디오는 `/content/`, 에이전트 스튜디오는 `/agents/`에서 열립니다.
 
 ## Cloudflare Workers에 첫 배포
 
@@ -13,6 +13,8 @@
 5. 최종 주소가 `codenword.net`이라면 해당 도메인이 같은 Cloudflare 계정에 활성화되어 있는지 확인합니다. Worker의 **Settings → Domains & Routes → Add → Custom Domain**에서 도메인을 연결합니다. 해당 주소에 이미 운용 중인 사이트가 있으면 연결 전에 현재 설정을 확인합니다.
 
 `wrangler.jsonc`의 빌드 명령이 `studios/content`의 원본으로 콘텐츠 스튜디오를 만들고, `public/agents/`의 에이전트 스튜디오와 함께 `.deploy/`에 배치합니다. 에이전트 도구는 `public/agents/`에서, 콘텐츠 화면과 편집기는 `studios/content/`에서 수정합니다. 배포 파일만 로컬에서 확인하려면 `npx wrangler deploy --dry-run`을 사용합니다.
+
+설교 준비 도구의 화면과 프롬프트는 `studios/sermon/`에 있습니다. 기존 공개 배포본의 브라우저 코드를 가져왔으며, GitHub에 저장된 코드로 `public/sermon/assets/editor.js`를 빌드합니다.
 
 GitHub에 연결하지 않고 배포하려면 로그인한 터미널에서 압축을 푼 프로젝트 루트로 이동한 뒤 `npx wrangler deploy`를 실행합니다. 로컬에서 화면을 확인할 때는 `npx wrangler dev`를 실행합니다.
 

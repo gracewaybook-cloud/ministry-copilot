@@ -13,4 +13,10 @@ const settings = {
 await Promise.all([
   build({ ...settings, entryPoints: ["components/poster/entry.tsx"], outfile: "public/poster/editor.js" }),
   build({ ...settings, entryPoints: ["components/meditation/entry.tsx"], outfile: "public/meditation/editor.js" }),
+  build({
+    ...settings,
+    entryPoints: ["../sermon/entry.mjs"],
+    outfile: "../../public/sermon/assets/editor.js",
+    nodePaths: [fileURLToPath(new URL("../node_modules", import.meta.url))],
+  }),
 ]);
