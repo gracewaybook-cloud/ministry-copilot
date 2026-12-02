@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="예배 준비 안내와 단편 설교·시리즈 설교·강의 안내 영상의 제작 프롬프트를 만드세요.">
+<title>예배 모션 | 목회 에이전트 스튜디오</title>
+<link rel="stylesheet" href="studio.css">
+<script src="studio.js" defer></script>
+<link rel="stylesheet" href="/agents/studio-nav.css"><link rel="stylesheet" href="/agents/copy-feedback.css"><link rel="stylesheet" href="/agents/install.css"><link rel="stylesheet" href="integration.css"><link rel="manifest" href="/agents/manifest.webmanifest"><link rel="icon" href="/agents/icons/app-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/agents/icons/icon-180.png"><meta name="theme-color" content="#092132"><script src="/agents/copy-feedback.js"></script></head>
+<body>
+<header class="studio-header"><div class="studio-header-inner"><a class="studio-brand" href="/agents/" aria-label="목회 에이전트 스튜디오 홈"><img src="/agents/logo.webp" alt="CODE & WORD LAB 연구소 로고"><span><strong>목회 에이전트 스튜디오</strong><small>CODE & WORD LAB · 코드앤워드 연구소</small></span></a><nav class="studio-tools" aria-label="다섯 가지 목회 도구"><a href="/agents/geography/">성경지리</a><a href="/agents/overview/">성경개관</a><a href="/agents/character/">성경인물</a><a href="/agents/prayer/">4단계 말씀기도</a><a href="/agents/motion/" aria-current="page">예배 모션</a></nav></div></header>
+<main><p class="studio-work-note"><strong>ChatGPT Work에서 실행하세요.</strong> 설정 입력 → 프롬프트 복사 → ChatGPT Work 창에 붙여 넣기. 영상 제작은 AI 에이전트가 Work 창에서 진행합니다.</p>
+<section class="hero" aria-labelledby="main-title">
+  <div class="hero-copy">
+    <p class="eyebrow"><span></span> WORSHIP MOTION STUDIO</p>
+    <h1 id="main-title">예배가 시작되기 전, <em>60초.</em></h1>
+    <p class="lead">한 편의 설교 예고부터 3~4편의 설교·강의 시리즈까지, 예배에서 바로 활용할 영상 제작 프롬프트를 만드세요.</p>
+    <a class="hero-action" href="#builder">제작 프롬프트 만들기 <span aria-hidden="true">↓</span></a>
+  </div>
+  <figure class="film">
+    <div class="screen">
+      <img id="frame-intro" src="worship.webp" alt="예배당에서 각각 성경을 읽고, 휴대폰을 진동으로 설정하고, 기도하는 세 성도">
+      <div id="frame-showreel" class="title-frame" hidden aria-label="설교 쇼릴 타이포그래피 예시"><span>무엇을</span><strong>먼저 보십니까?<b></b></strong></div>
+    </div>
+    <figcaption><div class="frame-buttons" role="group" aria-label="참고 화면 선택"><button type="button" data-frame="intro" aria-pressed="true">예배 안내 예시</button><button type="button" data-frame="showreel" aria-pressed="false">설교 예고</button></div><span>16:9 <b>·</b> 60초</span></figcaption>
+  </figure>
+</section>
+<section class="workspace" id="builder" aria-labelledby="builder-title">
+  <div class="section-head"><h2 id="builder-title">제작 프롬프트 만들기</h2><p>영상 유형을 고르고 필요한 정보를 입력하세요. 생성된 프롬프트를 복사해 제작 창에 붙여넣을 수 있습니다.</p></div>
+  <div class="workspace-grid">
+    <form id="studio-form">
+      <fieldset><legend>영상 유형</legend>
+        <div class="styles">
+          <label class="choice mode-choice"><input type="radio" name="mode" value="single" checked><span><strong>설교 한 편</strong></span></label>
+          <label class="choice mode-choice"><input type="radio" name="mode" value="series"><span><strong>시리즈 설교·강의</strong></span></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>예배 안내</legend>
+        <div class="styles">
+          <label class="choice mode-choice"><input type="radio" name="seriesIntro" value="include" checked><span><strong>포함</strong><small>예배 안내 18초 · 전체 60초</small></span></label>
+          <label class="choice mode-choice"><input type="radio" name="seriesIntro" value="skip"><span><strong>생략</strong><small>예배 안내 없이 전체 42초</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset id="series-fields" class="form-section" hidden disabled>
+        <legend>시리즈 정보</legend>
+        <p class="series-note">회차마다 다른 배경과 문구 모션을 적용한 전체 화면을 보여 준 뒤, 마지막 한 화면에 전체 일정을 표시합니다.</p>
+        <div class="fields">
+          <label>행사 제목<input name="seriesTitle" required placeholder="예: 가을 말씀 사경회"></label>
+          <label>주제<input name="seriesTheme" required placeholder="예: 복음으로 세워지는 공동체"></label>
+          <label>회차 수<select name="seriesCount"><option value="3">3편</option><option value="4">4편</option></select></label>
+          <label>마지막 전체 일정 배열<select name="seriesLayout"><option value="horizontal">가로 타임라인</option><option value="vertical">세로 목록</option></select></label>
+        </div>
+        <fieldset class="series-group"><legend>강사 등록</legend>
+          <p class="series-note" id="speaker-photo-help">같은 강사는 한 번 등록하고 여러 회차에서 선택하세요. 사진은 강사별로 선택할 수 있습니다. 제작 창에서는 프롬프트와 사진 원본을 함께 첨부하세요.</p>
+          <label>강사 수<select name="speakerCount"><option value="1">1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option></select></label>
+          <div id="speaker-list"></div>
+        </fieldset>
+        <fieldset class="series-group"><legend>회차별 안내</legend><div id="session-list"></div></fieldset>
+      </fieldset>
+      <fieldset id="intro-fields" class="form-section">
+        <legend class="visually-hidden">예배 준비 안내</legend>
+      <fieldset><legend>예배 안내 삽화 스타일</legend>
+      <div class="styles illustration-styles">
+        <label class="choice"><input type="radio" name="illustrationStyle" value="storybook" checked><span class="swatch swatch-story" aria-hidden="true"><i></i></span><span><strong>북유럽 그림책 삽화</strong><small>첨부 영상의 잉크 선과 과슈 채색</small></span></label>
+        <label class="choice"><input type="radio" name="illustrationStyle" value="handmade"><span class="swatch swatch-handmade" aria-hidden="true"><i></i></span><span><strong>북유럽 수작업 그림책 삽화 3.0</strong><small>둥근 얼굴, 청록색 펜 선과 색연필 질감</small></span></label>
+        <label class="choice"><input type="radio" name="illustrationStyle" value="pastel"><span class="swatch swatch-geometric" aria-hidden="true"><i></i></span><span><strong>모던 기하학적 플랫 벡터 삽화</strong><small>작은 얼굴, 넓은 상체와 큰 손, 명료한 색면</small></span></label>
+        <label class="choice"><input type="radio" name="illustrationStyle" value="clay"><span class="swatch swatch-clay" aria-hidden="true"><i></i></span><span><strong>한국형 3D 클레이 캐릭터</strong><small>긴 둥근 직사각형 얼굴과 다양한 체형</small></span></label>
+      </div></fieldset>
+      <fieldset><legend>예배 안내 영상 스타일 <span class="duration">0–18초</span></legend>
+      <div class="styles">
+        <label class="choice"><input type="radio" name="introMotion" value="reveal" checked><span class="swatch swatch-reveal" aria-hidden="true"><i></i></span><span><strong>순차 공개와 부드러운 확대</strong><small>첨부 영상처럼 성도의 행동을 하나씩 보여 줍니다.</small></span></label>
+        <label class="choice"><input type="radio" name="introMotion" value="popup"><span class="swatch swatch-paper" aria-hidden="true"><i></i></span><span><strong>종이 팝업과 2.5D 패럴랙스</strong><small>찢은 종이 조각에 담긴 캐릭터가 같은 배경 위로 삐뚤빼뚤 들어옵니다.</small></span></label>
+      </div></fieldset>
+      <fieldset class="announcement"><legend>예배 안내 문구</legend>
+        <p id="announcement-help">기본 문구를 수정할 수 있습니다. 입력한 순서대로 예배 안내 영상에 표시합니다.</p>
+        <div class="announcement-fields">
+          <label>첫 번째 문구<input name="notice1" value="설교 본문 읽기" required aria-describedby="announcement-help"></label>
+          <label>두 번째 문구<input name="notice2" value="스마트폰 진동" required aria-describedby="announcement-help"></label>
+          <label>세 번째 문구<input name="notice3" value="기도하기" required aria-describedby="announcement-help"></label>
+        </div>
+      </fieldset>
+        <label>예배 안내 삽화<select name="intro"><option value="reuse">기존 삽화 우선 재사용</option><option value="new">새 삽화 제작</option></select></label>
+      </fieldset>
+      <fieldset id="single-fields" class="form-section">
+        <legend class="visually-hidden">설교 한 편 정보</legend>
+      <fieldset><legend>설교 예고 스타일 <span class="duration" id="trailer-duration">18–60초</span></legend>
+      <div class="styles trailer-styles">
+        <label class="choice"><input type="radio" name="trailerStyle" value="orange" checked><span class="swatch swatch-orange" aria-hidden="true"><i></i></span><span><strong>오렌지 타이포그래피</strong><small>첨부 영상의 주황색 점과 굵은 한글 활자</small></span></label>
+        <label class="choice"><input type="radio" name="trailerStyle" value="gold"><span class="swatch swatch-gold" aria-hidden="true"><i></i></span><span><strong>남색·금빛 타이포그래피</strong><small>Studio 2.4의 금빛 선과 대각선 전환</small></span></label>
+        <label class="choice"><input type="radio" name="trailerStyle" value="loop"><span class="swatch swatch-loop" aria-hidden="true"><i></i></span><span><strong>스프링·궤도 타이포그래피</strong><small>Motion Loop의 감쇠 곡선과 회전 활자</small></span></label>
+        <label class="choice"><input type="radio" name="trailerStyle" value="dotted"><span class="swatch swatch-dotted" aria-hidden="true"><i></i></span><span><strong>그라데이션·점선 웨이브</strong><small>빨강·보라 배경, 회전하는 육각형 점과 흐르는 점선</small></span></label>
+      </div></fieldset>
+      <fieldset>
+        <legend>마지막 화면 정보</legend>
+        <div class="fields ending-fields">
+          <label>설교 제목<input name="title" placeholder="예: 감사하는 마음으로 살아가는 사람"></label>
+          <label>성경 본문<input name="passage" placeholder="예: 요한복음 6장 5–13절"></label>
+          <label>설교일자<input name="sermonDate" type="date"></label>
+          <label>예배 종류<input name="serviceType" placeholder="예: 주일 오전예배"></label>
+          <label>설교자<input name="preacher" placeholder="예: 이창용 목사"></label>
+        </div>
+      </fieldset>
+      <label for="sermon">설교 원고 <span class="required">필수</span></label>
+      <textarea id="sermon" name="sermon" required rows="8" placeholder="설교 원고 전문을 붙여넣으세요. 원고에 제목과 성경 본문이 있으면 위 두 칸은 비워도 됩니다."></textarea>
+      <div class="sermon-meta"><span id="sermon-count">0자</span><label class="file-label" for="sermon-file">원고 파일 불러오기 <span>TXT · MD</span></label><input class="visually-hidden" id="sermon-file" type="file" accept=".txt,.md,text/plain,text/markdown"></div>
+      <p id="file-status" class="status" role="status" hidden></p>
+      <div class="fields">
+        <label>설교자 사진<select name="photo"><option value="later">제작 창에서 첨부</option><option value="none">사진 없이 진행</option></select></label>
+      </div>
+      </fieldset>
+      <fieldset><legend>영상 서체</legend>
+        <label>서체 선택<select name="videoFont" aria-describedby="font-preview font-help">
+          <option value="paperlogy" selected>페이퍼로지 (기본)</option>
+          <option value="bookk">부크크 명조</option>
+          <option value="bithumb">빗썸고딕 Original + Basic</option>
+        </select></label>
+        <div id="font-preview" class="font-preview" data-font="paperlogy">
+          <strong class="font-preview-title">말씀으로 마음을 새롭게</strong>
+          <span class="font-preview-details">주일예배 · 성경 본문 · 2026</span>
+        </div>
+        <p id="font-help" class="series-note">영상의 안내 자막, 제목, 본문과 일정에 선택한 서체를 적용합니다.</p>
+        <div class="font-downloads" role="group" aria-label="폰트 다운로드">
+          <span>폰트 다운로드</span>
+          <a href="downloads/Paperlogy.zip" download="Paperlogy.zip">페이퍼로지 ZIP</a>
+          <a href="downloads/Bookk.zip" download="Bookk.zip">부크크 명조·고딕 ZIP</a>
+          <a href="downloads/Bithumb-Gothic.zip" download="Bithumb-Gothic.zip">빗썸고딕 2종 ZIP</a>
+        </div>
+      </fieldset>
+      <fieldset><legend>절기 배경</legend>
+        <label>배경 선택<select name="backgroundMode">
+          <option value="default">기본 배경 사용</option>
+          <option value="provided">배경 이미지 직접 제공</option>
+          <option value="create">절기 배경 새로 제작</option>
+        </select></label>
+        <fieldset id="seasonal-fields" class="series-group" hidden disabled>
+          <legend>절기 배경 설정</legend>
+          <div class="fields">
+            <label>절기·주일<select name="season">
+              <option>부활절</option><option>고난주간</option><option>어린이주일</option>
+              <option>어버이주일</option><option>신년주일</option><option>송구영신</option>
+              <option>추수감사절</option><option>맥추감사절</option><option>성탄절</option>
+              <option value="custom">직접 입력</option>
+            </select></label>
+            <label>예고 배경 적용 구간<select name="backgroundScope">
+              <option value="trailer">설교·시리즈 예고 전체</option>
+              <option value="ending">마지막 정보·전체 일정 화면만</option>
+              <option value="all">예배 안내와 예고 전체</option>
+            </select></label>
+          </div>
+          <label id="custom-season-label" hidden>절기·행사 이름<input name="customSeason" required disabled placeholder="예: 종교개혁주일"></label>
+          <label>배경 설명과 추가 요청 <small>선택</small>
+            <textarea name="backgroundRequest" rows="3" placeholder="예: 밝은 자연광의 예배당, 따뜻한 절기 장식, 제목과 사진 자리에는 넓은 여백"></textarea>
+          </label>
+          <p id="seasonal-intro-help" class="series-note">예배 안내를 포함하면 안내 배경에도 선택한 절기 분위기를 자동으로 반영합니다.</p>
+          <p id="background-help" class="series-note" role="status"></p>
+        </fieldset>
+      </fieldset>
+      <label>배경음악
+        <select name="music">
+          <option value="silent" selected>무음 (기본)</option>
+          <option value="bgm">배경음악 사용</option>
+        </select>
+      </label>
+      <button class="primary" type="submit">프롬프트 생성 <span aria-hidden="true">→</span></button>
+    </form>
+    <aside class="output" aria-labelledby="result-title">
+      <div class="output-head"><h3 id="result-title">제작 프롬프트</h3><span id="result-tag">생성 대기</span></div>
+      <div id="empty" class="empty">
+        <div class="sheet-icon" aria-hidden="true"><i></i><i></i><i></i></div>
+        <strong>이번 예배에 맞는 제작 지시를 준비하세요.</strong>
+        <p>입력하신 정보를 바탕으로 장면별 모션, 타이밍, 사진 배치와 출력 규격을 프롬프트에 담습니다.</p>
+      </div>
+      <textarea id="result" readonly rows="14" aria-label="생성된 제작 프롬프트" hidden></textarea>
+      <div class="output-actions"><button type="button" id="copy" disabled>프롬프트 복사</button></div>
+      <p id="result-status" class="status" role="status"></p>
+      <div class="transfer"><h4>실제 제작 창에서 이어서 작업</h4><p id="photo-help">복사한 프롬프트를 붙여넣고 설교자 사진을 같은 제작 요청에 첨부하세요.</p><p id="intro-help">선택한 화풍의 예배 안내 삽화나 참고 영상이 있다면 함께 첨부하세요.</p><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT 열기 ↗</a></div>
+    </aside>
+  </div>
+</section>
+</main>
+<footer class="motion-support"><a href="/agents/" class="motion-support-brand"><img src="/agents/logo.webp" alt="CODE & WORD LAB 연구소 로고"><strong>CODE & WORD LAB</strong></a><div><a href="mailto:leewha1207@gmail.com">문의: leewha1207@gmail.com</a><span>후원계좌: 3333197715260 (카카오뱅크)</span><small>함께 동역해 주시면 연구와 사역에 큰 힘이 됩니다.</small></div></footer>
+<script src="/agents/install.js"></script></body>
+</html>

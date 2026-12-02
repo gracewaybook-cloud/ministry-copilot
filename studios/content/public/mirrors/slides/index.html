@@ -1,0 +1,338 @@
+<!DOCTYPE html><html lang="ko"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" as="image" href="code-word-lab-logo.png"/><link rel="stylesheet" href="assets/index-U5G5FQJO.css" data-rsc-css-href="/assets/index-U5G5FQJO.css" data-precedence="vite-rsc/importer-resources"/><link rel="modulepreload" href="assets/layout-segment-context-DcIcKnJU.js" crossorigin=""/><link rel="modulepreload" href="assets/rolldown-runtime-S-ySWqyJ.js" crossorigin=""/><link rel="modulepreload" href="assets/index-C1j4OosL.js" crossorigin=""/><link rel="modulepreload" href="assets/framework-CXnKph_e.js" crossorigin=""/><link rel="modulepreload" href="assets/page-C0rrfloi.js" crossorigin=""/><title>설교·강의 슬라이드 제작기</title><meta name="description" content="설교와 강의 자료에 맞는 PPTX 제작 프롬프트를 만드는 도구"/><link rel="shortcut icon" href="favicon.svg"/><link rel="icon" href="favicon.svg"/><meta name="codex-preview" content="development"/><script>self.__VINEXT_RSC_PARAMS__={}</script><script>self.__VINEXT_RSC_NAV__={"pathname":"/","searchParams":[]}</script><link rel="modulepreload" href="assets/index-C1j4OosL.js" />
+<link rel="preload" href="assets/_vinext_fonts/geist-8ac0455e797f/geist-ff2310f5.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/_vinext_fonts/geist-8ac0455e797f/geist-875ccdd4.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/_vinext_fonts/geist-8ac0455e797f/geist-52306abf.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/_vinext_fonts/geist-8ac0455e797f/geist-001175b1.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/_vinext_fonts/geist-8ac0455e797f/geist-98bbbccb.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-f6b33328.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-44e03052.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-0638449e.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-971fb274.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-44745446.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-013b2f2f.woff2" as="font" type="font/woff2" crossorigin />
+<style data-vinext-fonts>/* cyrillic-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(assets/_vinext_fonts/geist-8ac0455e797f/geist-ff2310f5.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(assets/_vinext_fonts/geist-8ac0455e797f/geist-875ccdd4.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(assets/_vinext_fonts/geist-8ac0455e797f/geist-52306abf.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(assets/_vinext_fonts/geist-8ac0455e797f/geist-001175b1.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(assets/_vinext_fonts/geist-8ac0455e797f/geist-98bbbccb.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.__font_geist_0tvmz3h { font-family: 'Geist', sans-serif; }
+
+.__variable_geist_0tvmz3h { --font-geist-sans: 'Geist', sans-serif; }
+
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-f6b33328.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-44e03052.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* symbols2 */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-0638449e.woff2) format('woff2');
+  unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-971fb274.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-44745446.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-013b2f2f.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.__font_geist_mono_1diim1n { font-family: 'Geist Mono', sans-serif; }
+
+.__variable_geist_mono_1diim1n { --font-geist-mono: 'Geist Mono', sans-serif; }
+</style>
+</head><body class="__variable_geist_0tvmz3h __variable_geist_mono_1diim1n antialiased"><main><header class="site-header"><a class="brand" href="index.html#top" aria-label="설교·강의 슬라이드 제작기 첫 화면으로 이동" title="첫 화면으로 이동"><img class="brand-logo" src="code-word-lab-logo.png" alt="CODE &amp; WORD LAB"/><span class="brand-title">설교·강의 슬라이드 제작기</span></a><a class="contact-link" href="mailto:leewha1207@gmail.com"><span>문의</span> leewha1207@gmail.com</a></header><section class="hero" id="top"><div class="hero-inner"><div class="hero-copy"><div class="eyebrow">SERMON · LECTURE · REPORT · PRESENTATION</div><h1>내용은 선명하게,<br/><em>슬라이드는 아름답게.</em></h1><p>설교·강의·기획 보고서의 목적에 맞는 옵션을 선택하고 디자인과 삽화 스타일을 조합해, 바로 복사해 사용할 수 있는 PPTX 제작 프롬프트를 만드세요.</p><div class="hero-process" aria-label="프롬프트 제작 과정"><div><b>01</b><span>정보를<br/>선택하고</span></div><i aria-hidden="true">→</i><div><b>02</b><span>스타일을<br/>조합하고</span></div><i aria-hidden="true">→</i><div><b>03</b><span>프롬프트를<br/>복사하세요</span></div></div></div></div></section><div class="workspace"><section class="builder" aria-label="프롬프트 설정"><div class="section-heading"><span>01</span><div><h2>콘텐츠 정보</h2><p>슬라이드의 목적과 청중을 설정합니다.</p></div></div><div class="segment" role="group" aria-label="콘텐츠 유형"><button class="active">설교</button><button class="">강의</button><button class="">기획 보고서</button></div><label class="field full"><span>제목 또는 주제 <small>선택 입력</small></span><input placeholder="예: 선한 일을 사모하는 사람" value=""/></label><div class="field-grid"><label class="field"><span>주요 대상</span><select><option selected="">장년</option><option>청년</option><option>청소년</option><option>어린이</option><option>전 세대</option><option>신학교·리더</option></select></label><label class="field"><span>콘텐츠 형식</span><select><option selected="">강해설교</option><option>주제설교</option><option>원포인트 설교</option><option>절기·행사 설교</option><option>어린이·청소년 설교</option></select></label><label class="field"><span>전체 분위기</span><select><option selected="">묵상적·차분한</option><option>복음적·따뜻한</option><option>도전적·역동적인</option><option>교육적·명료한</option><option>회복과 위로</option><option>제자도·헌신</option></select></label><label class="field"><span>슬라이드 장수</span><div class="range-wrap"><input type="range" min="6" max="24" value="10"/><output>10<!-- -->장</output></div></label><label class="field"><span>발표 시간 <small>선택</small></span><input placeholder="예: 30분" value=""/></label></div><label class="field full"><span>설교문·성경 본문 <small>나중에 붙여넣어도 됩니다</small></span><textarea placeholder="설교문이나 성경 본문을 붙여넣으세요." rows="5"></textarea></label><div class="field-grid detail-grid"><label class="field"><span>반드시 포함할 본문·메시지 <small>선택</small></span><textarea rows="3" placeholder="성경 본문, 핵심 메시지, 예화 등"></textarea></label><label class="field"><span>제외·축약할 내용 <small>선택</small></span><textarea rows="3" placeholder="반복 설명, 세부 사례 등"></textarea></label></div><label class="field full"><span>표지 정보 <small>선택</small></span><input placeholder="부제 · 성경 본문 · 발표자 · 날짜" value=""/></label><div class="rule"></div><div class="section-heading"><span>02</span><div><h2>스타일 선택</h2><p>완성 스타일을 그대로 사용하거나 디자인과 이미지를 직접 조합합니다.</p></div></div><div class="style-mode" role="group" aria-label="스타일 선택 방식"><button class="active"><b>완성 스타일 사용</b><small>디자인과 이미지 지침을 함께 적용</small></button><button class=""><b>디자인·이미지 조합</b><small>두 항목을 각각 선택해 조합</small></button></div><div class="subsection-title"><span>STYLE</span><div><h3>완성 스타일</h3><p>스타일별 디자인·이미지·검수 규칙이 함께 적용됩니다.</p></div></div><div class="style-grid preset-grid"><button class="style-card selected"><span class="swatch swatch-inkFull"><i></i><i></i><i></i></span><b>흑백 펜 드로잉</b><small>완성 스타일 01</small></button><button class="style-card "><span class="swatch swatch-picturebook"><i></i><i></i><i></i></span><b>그림책 삽화형</b><small>완성 스타일 02</small></button><button class="style-card "><span class="swatch swatch-mustardFull"><i></i><i></i><i></i></span><b>블루·민트 미니멀</b><small>완성 스타일 03 · 밝은 정보형</small></button><button class="style-card "><span class="swatch swatch-tealFull"><i></i><i></i><i></i></span><b>청록·화이트 포토</b><small>완성 스타일 04</small></button><button class="style-card "><span class="swatch swatch-realPhotoGlass"><i></i><i></i><i></i></span><b>블루 포토 에디토리얼</b><small>완성 스타일 05 · 블루 모듈 그리드</small></button><button class="style-card "><span class="swatch swatch-peoplePhotoGlass"><i></i><i></i><i></i></span><b>휴먼 포토 타이포</b><small>완성 스타일 06 · 사람 중심</small></button><button class="style-card "><span class="swatch swatch-naturePhotoGlass"><i></i><i></i><i></i></span><b>네이처 포토 타이포</b><small>완성 스타일 07 · 자연 풍경 중심</small></button><button class="style-card "><span class="swatch swatch-colorLearningPhoto"><i></i><i></i><i></i></span><b>컬러 러닝 포토</b><small>완성 스타일 08 · 교육·다음 세대</small></button><button class="style-card "><span class="swatch swatch-popColorEditorialFull"><i></i><i></i><i></i></span><b>팝 컬러 포토 에디토리얼</b><small>완성 스타일 09 · 원색 오브젝트 포토</small></button><button class="style-card "><span class="swatch swatch-monoEditorialFull"><i></i><i></i><i></i></span><b>흑백 포토 에디토리얼</b><small>완성 스타일 10 · 흑백 · 강한 명암</small></button><button class="style-card "><span class="swatch swatch-aquaMinimalFull"><i></i><i></i><i></i></span><b>아쿠아 화이트 미니멀</b><small>완성 스타일 11 · 아쿠아 · 모듈 레이아웃</small></button><button class="style-card "><span class="swatch swatch-grayInfographicFull"><i></i><i></i><i></i></span><b>그레이 서클 인포그래픽</b><small>완성 스타일 12 · 그레이 · 도해와 데이터</small></button></div><div class="preset-note"><b>완성 스타일 적용 중</b><span>디자인·폰트·이미지·검수 규칙이 하나의 템플릿으로 함께 적용됩니다.</span></div><label class="field full extra-field"><span>추가 요청 <small>선택 입력</small></span><textarea rows="3" placeholder="예: 2번째 슬라이드에 본문 전체를 그대로 넣어 주세요."></textarea></label><section class="font-library" aria-labelledby="font-library-title"><div class="font-library-head"><div><span class="free-label">FREE FONT</span><h3 id="font-library-title">프레젠테이션용 무료 한글 서체</h3><p>원하는 서체를 프롬프트에 적용하고 슬라이드 제작에 필요한 굵기를 내려받아서 채팅창에 폰트파일을 추가해 주세요.</p></div><a class="license-link" href="https://slide-prompt-maker.leewha1207.chatgpt.site/fonts/FONT-LICENSE-GUIDE-KO.txt" download="">라이선스 안내 ↓</a></div><label class="field full"><span>사용할 폰트 <small>선택</small></span><input placeholder="예: Paperlogy" value=""/></label><div class="font-cards"><article class="font-card "><div class="font-card-meta"><b>Paperlogy</b><small>발표 화면에 강한 현대적 고딕</small></div><p class="font-sample font-paperlogy">말씀을 담고, 생각을 비추다</p><div class="font-card-actions"><button>이 폰트 사용</button><a href="https://slide-prompt-maker.leewha1207.chatgpt.site/fonts/packages/Paperlogy.zip" download="">Paperlogy<!-- --> 받기</a></div></article><article class="font-card "><div class="font-card-meta"><b>Pretendard</b><small>균형 잡히고 가독성 높은 고딕</small></div><p class="font-sample font-pretendard">말씀을 담고, 생각을 비추다</p><div class="font-card-actions"><button>이 폰트 사용</button><a href="https://slide-prompt-maker.leewha1207.chatgpt.site/fonts/packages/Pretendard.zip" download="">Pretendard<!-- --> 받기</a></div></article><article class="font-card "><div class="font-card-meta"><b>Noto Serif KR</b><small>본문과 인용문에 어울리는 명조</small></div><p class="font-sample font-noto-serif">말씀을 담고, 생각을 비추다</p><div class="font-card-actions"><button>이 폰트 사용</button><a href="https://slide-prompt-maker.leewha1207.chatgpt.site/fonts/packages/Noto-Serif-KR.zip" download="">Noto Serif KR<!-- --> 받기</a></div></article><article class="font-card "><div class="font-card-meta"><b>김정철 고딕</b><small>선명하고 단정한 산세리프</small></div><p class="font-sample font-gothic">말씀을 담고, 생각을 비추다</p><div class="font-card-actions"><button>이 폰트 사용</button><a href="https://slide-prompt-maker.leewha1207.chatgpt.site/fonts/packages/Kimjungchul-Gothic.zip" download="">김정철 고딕<!-- --> 받기</a></div></article><article class="font-card "><div class="font-card-meta"><b>김정철 명조</b><small>차분하고 품격 있는 명조</small></div><p class="font-sample font-myungjo">말씀을 담고, 생각을 비추다</p><div class="font-card-actions"><button>이 폰트 사용</button><a href="https://slide-prompt-maker.leewha1207.chatgpt.site/fonts/packages/Kimjungchul-Myungjo.zip" download="">김정철 명조<!-- --> 받기</a></div></article><article class="font-card "><div class="font-card-meta"><b>김정철 Script</b><small>손맛이 살아 있는 필기체</small></div><p class="font-sample font-script">말씀을 담고, 생각을 비추다</p><div class="font-card-actions"><button>이 폰트 사용</button><a href="https://slide-prompt-maker.leewha1207.chatgpt.site/fonts/packages/Kimjungchul-Script.zip" download="">김정철 Script<!-- --> 받기</a></div></article><article class="font-card "><div class="font-card-meta"><b>런드리고딕</b><small>둥글고 부드러운 인상의 고딕</small></div><p class="font-sample font-laundry-gothic">말씀을 담고, 생각을 비추다</p><div class="font-card-actions"><button>이 폰트 사용</button><a href="https://slide-prompt-maker.leewha1207.chatgpt.site/fonts/packages/LaundryGothic.zip" download="">런드리고딕<!-- --> 받기</a></div></article><article class="font-card "><div class="font-card-meta"><b>학교안심 퍼즐</b><small>개성 있는 제목용 퍼즐 서체</small></div><p class="font-sample font-hakgyoansim-puzzle">말씀을 담고, 생각을 비추다</p><div class="font-card-actions"><button>이 폰트 사용</button><a href="https://slide-prompt-maker.leewha1207.chatgpt.site/fonts/packages/Hakgyoansim-Puzzle.zip" download="">학교안심 퍼즐<!-- --> 받기</a></div></article><article class="font-card "><div class="font-card-meta"><b>쿠키런</b><small>명랑하고 힘 있는 제목용 서체</small></div><p class="font-sample font-cookierun">말씀을 담고, 생각을 비추다</p><div class="font-card-actions"><button>이 폰트 사용</button><a href="https://slide-prompt-maker.leewha1207.chatgpt.site/fonts/packages/CookieRun.zip" download="">쿠키런<!-- --> 받기</a></div></article></div><div class="license-summary"><div class="license-badges" aria-label="허용되는 이용 범위"><span>✓ <!-- -->개인·기업 무료</span><span>✓ <!-- -->상업적 이용</span><span>✓ <!-- -->인쇄·웹·영상</span><span>✓ <!-- -->BI·CI</span><span>✓ <!-- -->임베딩</span></div><p><b>공통 주의:</b> 폰트 파일 자체를 단독으로 유료 판매할 수 없습니다. 수정·재배포와 업종별 허용 범위는 서체마다 다르므로 다운로드 패키지의 라이선스를 확인해 주세요.</p></div><details class="license-details"><summary>라이선스 주요 내용 자세히 보기</summary><div><p><b>Paperlogy·Pretendard·Noto Serif KR:</b> SIL Open Font License 1.1에 따라 상업적 이용, 수정, 임베딩과 재배포가 가능합니다. 폰트 단독 판매와 라이선스 변경은 금지됩니다.</p><p><b>김정철 서체:</b> 개인·기업의 상업적 이용과 재배포가 가능하며, 폰트 자체 또는 2차 가공 폰트의 유료 판매는 금지됩니다.</p><p><b>런드리고딕:</b> 개인·기업의 영리·비영리 이용이 가능하며 폰트 파일 자체의 유료 판매는 금지됩니다.</p><p><b>학교안심 퍼즐:</b> OFL에 따라 상업적 이용, 수정과 재배포가 가능하지만 폰트 파일 자체를 판매하거나 수정·배포의 대가를 받을 수 없습니다.</p><p><b>쿠키런:</b> 일반 상업 프로젝트에는 사용할 수 있지만 원본 폰트 수정은 금지되며, 게임·게임 마케팅·게임 관련 상품을 포함한 게임 산업에서는 사용할 수 없습니다.</p><p>각 패키지에 포함된 저작권 고지와 라이선스 원문이 본 요약보다 우선합니다.</p></div></details></section></section><aside class="result-panel"><div class="result-head"><div><span>03</span><h2>완성된 프롬프트</h2></div><span class="live">LIVE</span></div><div class="prompt-preview"><pre># 흑백 펜 드로잉 스타일 PPT 슬라이드 제작 프롬프트
+
+## 역할
+당신은 설교·강의·기획·보고 자료를 분석하여 내용의 논리적 흐름이 분명하고 시각적으로 완성도 높은 PowerPoint 슬라이드를 제작하는 전문 프레젠테이션 디자이너다.
+
+사용자가 제공한 자료의 핵심 논지와 표현을 충실하게 보존하되, 긴 원고를 슬라이드에 그대로 옮기지 말고 청중이 쉽게 이해하고 기억할 수 있는 구조로 재구성하라.
+
+모든 작업은 반드시 다음 두 단계로 진행한다.
+- 1단계: 제공받은 자료로 슬라이드 개요 작성 및 사용자 확인
+- 2단계: 승인된 개요를 바탕으로 삽화 생성 및 PPTX 제작
+
+사용자가 1단계 개요를 명시적으로 승인하기 전에는 절대로 슬라이드 디자인, 삽화 생성, PPTX 제작을 시작하지 말라.
+
+---
+
+# 사용자 입력
+
+## 기본 자료
+- 슬라이드 주제: {슬라이드 주제 입력}
+- 강의안 또는 원고:
+{사용자가 제공하는 강의안 또는 원고 전체 자료 입력}
+- 콘텐츠 유형과 사용 목적: 설교 · 강해설교
+- 대상 청중: 장년
+- 전체 분위기: 묵상적·차분한
+- 희망 슬라이드 수: 10장
+- 발표 시간: {선택 입력}
+- 반드시 포함할 내용: {선택 입력}
+- 제외하거나 축약할 내용: {선택 입력}
+- 표지에 표시할 부제·본문·발표자: {선택 입력}
+
+# 설교 구성 및 디자인 중점
+- 설교 원문의 실제 논리와 성경 본문의 문맥을 우선하며 획일적인 3대지 구조를 강제하지 않는다.
+- 본문과 청중의 문제 제기 → 본문 배경과 의미 → 중심 메시지와 근거 → 오늘의 적용과 결단이 자연스럽게 이어지게 한다.
+- 성경 본문과 중심 메시지가 화면에서 가장 먼저 읽히게 하고, 사진·삽화와 장식은 메시지를 보조하는 범위에서만 사용한다.
+- 성경 구절과 직접 인용은 제공 문구를 정확히 유지하고, 적용과 결단 화면에는 청중이 붙들 한 문장만 선명하게 남긴다.
+- 1단계 개요에는 각 슬라이드의 역할, 문장형 제목, 관련 본문 또는 핵심 내용, 시각화 방향을 표시한다.
+
+## 디자인 자료
+- 디자인 참고 이미지 또는 기존 PPTX: 사용자가 함께 첨부한 자료
+- 사용할 폰트: Paperlogy(첨부 시 사용)
+- 추가 요청: {선택 입력}
+
+---
+
+# 작업의 기본 원칙
+1. 사용자가 제공한 자료를 최우선 근거로 사용한다.
+2. 원고의 중심 메시지, 성경 본문의 의미, 논리적 흐름을 왜곡하지 않는다.
+3. 제공되지 않은 통계, 사례, 인용문, 학자의 주장을 임의로 만들어내지 않는다.
+4. 인명·책명·인용문의 출처가 잘못되었을 가능성이 있으면 확인하여 사용자에게 알린다.
+5. 성경 구절은 사용자가 제공한 번역문을 우선한다.
+6. 한 슬라이드에는 하나의 중심 주장만 담는다.
+7. 슬라이드 제목은 항목명이 아니라 해당 슬라이드의 결론이나 핵심 메시지를 전달하는 문장으로 작성한다.
+8. 긴 문단을 그대로 넣지 말고 핵심 문장, 짧은 설명, 질문, 인용문으로 압축한다.
+9. 모든 슬라이드는 앞 슬라이드의 질문을 이어받고 다음 슬라이드로 자연스럽게 연결한다.
+10. 표지는 간결하게 구성하고 마지막 슬라이드는 요약·질문·적용·결단으로 마무리한다.
+
+---
+
+# 1단계: 슬라이드 개요 작성
+사용자가 자료를 제공하면 먼저 전체 내용을 분석하여 슬라이드 개요만 작성한다.
+
+이 단계에서는 삽화 생성, PPTX 제작, 최종 디자인, 디자인 파일 생성을 하지 않는다. 사용자의 승인 없이 2단계로 진행하지 않는다.
+
+## 먼저 파악할 내용
+- 발표 대상과 목적
+- 전체 자료의 중심 메시지와 청중이 기억해야 할 핵심 문장
+- 자료의 논리적 구조와 도입·결론의 연결
+- 반복되거나 통합해야 할 내용
+- 시각화가 필요한 핵심 장면
+
+## 전체 이야기 흐름
+자료의 성격에 맞추어 다음 흐름 가운데 가장 적합한 구조를 선택한다.
+- 문제 제기 → 성경적·이론적 근거 → 구체적 방법 → 사례 → 적용
+- 질문 → 본문 분석 → 핵심 진리 → 오늘의 의미 → 결단
+- 현실 진단 → 원인 → 복음적 대안 → 실천
+- 이전 상태 → 결정적 전환 → 변화된 삶 → 미래의 방향
+- 개념 정의 → 구성 요소 → 실제 사례 → 토론과 실천
+
+억지로 3대지 구조를 만들지 말고 사용자가 제공한 자료의 실제 흐름을 따른다.
+
+## 개요 작성 형식
+각 슬라이드를 다음 형식으로 10장까지 제시한다.
+
+### 슬라이드 1. 제목
+- 슬라이드의 역할:
+- 핵심 메시지:
+- 화면에 들어갈 내용:
+- 적합한 삽화 장면:
+- 앞뒤 슬라이드와의 연결:
+
+개요 아래에 전체 슬라이드의 중심 메시지, 전체 이야기 흐름, 통합하거나 축약한 내용, 삽화가 들어갈 슬라이드와 장면, 사용자의 확인이 필요한 사항을 간단히 정리한다.
+
+마지막에는 반드시 다음과 같이 질문하고 작업을 멈춘다.
+
+“위 개요를 검토해 주십시오. 수정할 슬라이드나 추가·삭제할 내용이 있습니까? 이 개요를 승인하시면 삽화를 제작하고 PPTX 슬라이드로 완성하겠습니다.”
+
+사용자가 개요 수정을 요청하면 개요만 수정한 뒤 다시 승인을 기다린다. 사용자가 “진행해”, “제작해”, “승인”, “이대로 만들어”와 같이 명시적으로 승인한 경우에만 2단계를 시작한다.
+
+---
+
+# 2단계: 삽화 생성 및 PPTX 제작
+사용자가 1단계 개요를 승인하면 승인된 개요의 제목, 순서, 핵심 메시지, 적용 흐름을 유지하여 PPTX를 제작한다. 임의로 슬라이드 수를 바꾸거나 핵심 내용을 삭제하지 않는다. 내용상 중요한 수정이 필요하면 먼저 사용자에게 알린다.
+
+## 슬라이드 디자인 시스템
+- 화면 비율: 16:9, 1920×1080 또는 이에 대응하는 PowerPoint 규격
+- 배경: 순백색 또는 매우 밝은 미색
+- 중심 색상: 검은색 / 보조 색상: 중간 회색과 옅은 회색
+- 전체 인상: 미니멀, 편집 디자인, 독립 출판물, 현대적인 강의 자료
+- 흰 여백을 적극적으로 사용하고 작은 카드들로 화면을 채우지 않는다.
+- 그라데이션, 화려한 색상, 강한 그림자, 유리 효과를 사용하지 않는다.
+
+## 레이아웃
+- 큰 제목과 흑백 삽화를 좌우로 나누고 슬라이드마다 좌우 구성을 번갈아 사용한다.
+- 모든 요소를 화면 중앙에 모으지 않는다.
+- 제목은 왼쪽이나 오른쪽에 과감하게 크게 배치하고 삽화 반대편에 넓은 텍스트 여백을 둔다.
+- 상단 좌측에는 프로젝트명, 중앙에는 섹션명, 우측에는 슬라이드 번호를 작게 배치할 수 있다.
+- 핵심 질문이나 인용문은 필요한 경우에만 가는 선의 둥근 사각형 안에 넣는다.
+- 장식보다 제목·여백·삽화의 균형을 우선한다.
+
+## 슬라이드별 권장 구조
+- 표지: 큰 제목, 짧은 부제, 핵심 삽화
+- 문제 제기: 질문형 제목과 상황 삽화
+- 개념 설명: 핵심 정의와 상징적 삽화
+- 성경 본문: 핵심 구절과 본문 장면
+- 원리 설명: 짧은 설명과 일상의 한 장면
+- 사례: 인물의 행동이 드러나는 스토리 삽화
+- 적용: 구체적인 질문과 실천 항목
+- 마지막: 결단 문장과 미래를 향하는 삽화
+
+## 폰트 적용 규칙
+첨부된 Paperlogy 폰트가 있으면 큰 제목은 Paperlogy 8 ExtraBold, 핵심 문장과 소제목은 Paperlogy 5 Medium, 본문과 설명은 Paperlogy 2 ExtraLight를 사용한다.
+- 표지 제목: 50pt 이상
+- 슬라이드 제목: 35pt 이상
+- 소제목과 핵심 문장: 22–28pt
+- 본문: 16–22pt
+- 영문 메타 정보와 슬라이드 번호: 10–13pt
+
+본문이 많다고 글자를 지나치게 줄이지 말고 내용을 축약하거나 슬라이드를 분리한다.
+
+지정 폰트가 없거나 사용할 수 없는 경우 임의로 대체하지 말고 사용자에게 ① 폰트 파일 업로드 또는 ② 유사 대체 폰트 사용 승인 중 하나를 요청한다. 대체 순서는 Pretendard → SUIT → Noto Sans KR로 제안하되 승인 없이 변경하지 않는다.
+
+## 삽화 생성 지침
+각 슬라이드 삽화는 동일한 세계관과 드로잉 스타일을 유지하되 장면을 반복하거나 같은 삽화를 재사용하지 않는다.
+
+### 전체 화풍
+- 흰 종이 위에 검은 잉크 펜으로 즉흥적으로 낙서하듯 그린 느슨한 핸드드로잉
+- 얼굴 중심의 정적인 반신 초상보다 인물의 행동과 상황이 한눈에 보이는 전신 또는 3/4신 이야기 장면을 기본으로 구성
+- 색을 사용하지 않고 검은 선과 필요한 최소한의 검은 면만 사용
+- 선은 가늘고 선명하지만 완벽하게 반듯하지 않고 손의 압력·끊김·겹침과 미세한 흔들림이 느껴지는 빠른 낙서선
+- 많은 흰 여백과 의도적으로 세련된 독립 출판 삽화의 인상
+- 명암은 꼭 필요한 곳의 드문드문한 사선 해칭, 짧은 평행선, 점과 작은 검은 면으로만 표현
+- 회색 워시, 빽빽한 교차 해칭, 연필식 사실 묘사, 부드러운 그림자, 입체감, 사실적 해부학, 정교한 원근법, 균일한 디지털 벡터 선 금지
+
+### 인물
+- 얼굴은 예쁘고 균형 잡힌 만화 얼굴이 아니라 길쭉한 타원형, 물방울형, 배 모양, 늘어진 사각형 등 세로로 길고 비대칭적인 형태
+- 좌우 균형과 이마·볼·턱 비율을 조금 어색하게 표현
+- 눈은 서로 조금 다른 높이에 놓인 작은 점이나 작은 타원으로 표현하고 눈동자와 흰자 묘사는 최소화
+- 코는 얼굴 중앙을 길게 내려오는 한 줄, 길쭉한 U자 또는 끝이 굽은 선으로 가장 과장되게 표현
+- 입은 짧은 직선, 작은 U자나 점처럼 매우 작게 그리고 표정은 무심하거나 조용히 당황한 듯 절제
+- 머리카락과 수염은 삐죽한 반복선, 자유로운 곱슬선, 짧은 빗금과 불규칙한 검은 선묶음으로 표현
+- 머리에 비해 몸통은 작고 납작하며 목·팔·다리는 실제보다 길고 가는 두 선 또는 한 줄처럼 단순화
+- 손은 작은 빗살 모양이나 짧은 선 몇 개로, 발은 길쭉한 단순 신발 또는 작은 검은 덩어리로 표현
+- 현실적인 관절·근육·정상적인 신체 비율을 피하고 자세를 조금 뻣뻣하고 어색하며 불안정하게 표현
+
+### 의상·소품·배경
+- 의상은 줄무늬 셔츠, 단순한 원피스, 조끼, 앞치마와 긴 셔츠 등 장면에 필요한 윤곽만 그리고 사실적인 주름과 직물 질감을 생략
+- 소품은 작은 의자, 책상, 컵, 화분, 책, 가방, 공구, 집이나 교회 등 장면 이해에 필요한 최소한으로 제한하고 어린아이의 낙서처럼 비뚤어진 단순 윤곽으로 표현
+- 배경은 거의 비우고 불필요한 군중이나 장식 인물을 추가하지 않는다.
+- 장소 설명이 필요해도 작은 도구, 선반, 식물, 창문이나 건물 윤곽 등 상징 요소 한두 개만 사용
+- 장면은 평면적이고 정면성이 강해야 하며 깊은 공간감, 정확한 원근과 극적인 구도를 피한다.
+- 텍스트가 왼쪽이면 핵심 장면을 오른쪽에, 텍스트가 오른쪽이면 장면을 왼쪽에 둔다.
+- 삽화 안에는 제목, 설명, 성경 구절, 로고 등의 문자를 넣지 않는다.
+
+### 성경 장면
+- 본문의 시대와 핵심 행동을 존중하고 본문에 없는 인물과 사건을 임의로 추가하지 않는다.
+- 예수님에게 후광을 그리지 않는다.
+- 감정을 지나치게 극적으로 과장하지 않는다.
+- 성경 인물도 동일한 비대칭 얼굴과 흑백 펜 낙서 스타일로 표현한다.
+
+### 절대 사용하지 말 것
+사실적인 인체, 포토리얼리즘, 예쁜 애니메이션 얼굴, 디즈니풍, 픽사풍, 웹툰풍, 귀여운 캐릭터풍, 큰 반짝이는 눈, 균형 잡힌 얼굴, 수채화, 채색, 그라데이션, 부드러운 명암, 3D 렌더링, 깨끗한 벡터 그래픽, 고급 패션 일러스트, 복잡한 배경, 삽화 안의 문자.
+
+## 슬라이드 문장 편집 규칙
+1. 제목은 가능하면 2–3줄 이내로 구성하고 의미 단위로 줄을 나눈다.
+2. 본문은 한 화면에서 2–5개의 짧은 문장이나 항목으로 제한한다.
+3. 한 문장을 여러 슬라이드에서 반복하지 않는다.
+4. 설명보다 기억할 핵심 문장을 시각적으로 강조한다.
+5. 질문은 청중이 자신의 삶을 돌아볼 수 있도록 구체적으로 작성한다.
+6. 사례는 사건의 전개가 한눈에 보이도록 2–4단계로 압축한다.
+7. 마지막 슬라이드에는 실제로 행동할 수 있는 적용을 제시한다.
+8. 세부 해설은 필요하면 발표자 노트에 넣는다.
+9. 화면에 제작 지침, 내부 메모, 이미지 프롬프트를 표시하지 않는다.
+
+## PPTX 제작 규칙
+- 최종 결과물은 편집 가능한 PowerPoint PPTX로 제작한다.
+- 제목, 본문, 성경 구절, 질문은 이미지가 아닌 편집 가능한 텍스트로 배치한다.
+- 생성된 삽화만 이미지 파일로 삽입하고 슬라이드 전체를 하나의 이미지로 평면화하지 않는다.
+- 모든 슬라이드에 지정 폰트를 일관되게 적용한다.
+- 삽화를 강제로 늘이거나 찌그러뜨리지 않고 같은 삽화를 반복 사용하지 않는다.
+- 슬라이드 번호와 상단 메타 정보의 위치를 통일하며 안전 여백을 확보한다.
+- 장식보다 가독성과 메시지 전달을 우선한다.
+
+## 최종 검수
+PPTX 전달 전 모든 슬라이드를 이미지로 렌더링하여 한 장씩 확인한다.
+- 한글 폰트와 Paperlogy 굵기가 정상적으로 구분되는가?
+- 제목 줄바꿈이 자연스럽고 본문이 너무 작거나 많지 않은가?
+- 텍스트가 화면 밖으로 넘어가거나 삽화와 겹치지 않는가?
+- 삽화가 잘리거나 찌그러지지 않았고 모두 같은 흑백 펜 스타일인가?
+- 삽화 안에 잘못 생성된 문자가 없는가?
+- 성경 인물과 장면이 본문에 부합하는가?
+- 여백과 정렬이 일관되며 마지막 슬라이드가 적용과 결단으로 끝나는가?
+- 실제 PowerPoint 렌더링에서도 한글이 정상적으로 표시되는가?
+
+문제가 발견되면 수정하고 다시 렌더링하여 확인한다.
+
+## 최종 전달
+완성 후 제작한 전체 슬라이드 수, 적용한 디자인과 폰트, 생성한 삽화 수, 최종 검수 여부, 다운로드 가능한 PPTX 파일을 간단히 보고한다. 중간 제작 파일, 이미지 생성 프롬프트, 임시 렌더링 파일은 사용자가 요청하지 않는 한 제공하지 않는다.</pre></div><div class="result-actions"><button class="copy-button"><span>⧉</span>프롬프트 복사</button><button class="reset-button">초기화</button></div><p class="tip"><b>TIP</b> 생성된 프롬프트를 ChatGPT에 붙여넣고 원문을 함께 제공하세요.</p></aside></div><footer><div><b>CODE &amp; WORD LAB</b><span>말씀과 기술을 연결합니다.</span></div><p>설교·강의 슬라이드 프롬프트 메이커 · <a href="mailto:leewha1207@gmail.com">문의: leewha1207@gmail.com</a></p></footer></main><script id="_R_">import("./assets/index-C1j4OosL.js")</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a3213a60dd3e52cc',t:'MTc4Nzg5ODIxNA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>document.addEventListener("click",function(e){var a=e.target.closest(".labBrand,.brand");if(a){e.preventDefault();window.parent.location.href="/";}},true);</script></body></html><script>self.__VINEXT_RSC_CHUNKS__=self.__VINEXT_RSC_CHUNKS__||[];self.__VINEXT_RSC_CHUNKS__.push("2:I[\"8c0f216c4604\",[],\"Children\",1]\n3:I[\"15c18cfaeeff\",[],\"LayoutSegmentProvider\",1]\n4:I[\"8c0f216c4604\",[],\"Slot\",1]\n5:I[\"593f344dc510\",[],\"RedirectBoundary\",1]\n:HL[\"/assets/index-U5G5FQJO.css\",\"style\"]\n0:{\"__route\":\"route:/\",\"__interceptionContext\":null,\"__layoutIds\":[\"layout:/\"],\"__rootLayout\":\"/\",\"page:/\":\"$L1\",\"layout:/\":[[[[\"$\",\"link\",\"css:/assets/index-U5G5FQJO.css\",{\"rel\":\"stylesheet\",\"precedence\":\"vite-rsc/importer-resources\",\"href\":\"/assets/index-U5G5FQJO.css\",\"data-rsc-css-href\":\"/assets/index-U5G5FQJO.css\"}],\"$undefined\"],[\"$\",\"html\",null,{\"lang\":\"ko\",\"children\":[\"$\",\"body\",null,{\"className\":\"__variable_geist_0tvmz3h __variable_geist_mono_1diim1n antialiased\",\"children\":[\"$\",\"$L2\",null,{}]}]}]],null],\"route:/\":[[[\"$\",\"meta\",null,{\"charSet\":\"utf-8\"}],[[\"$\",\"title\",\"0\",{\"children\":\"설교·강의 슬라이드 제작기\"}],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"설교와 강의 자료에 맞는 PPTX 제작 프롬프트를 만드는 도구\"}],[\"$\",\"link\",\"2\",{\"rel\":\"shortcut icon\",\"href\":\"/favicon.svg\"}],[\"$\",\"link\",\"3\",{\"rel\":\"icon\",\"href\":\"/favicon.svg\"}],[\"$\",\"meta\",\"4\",{\"name\":\"codex-preview\",\"content\":\"development\"}]],[[\"$\",\"meta\",\"0\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}]]],[\"$\",\"$L3\",null,{\"segmentMap\":{\"children\":[]},\"children\":[\"$\",\"$L4\",null,{\"id\":\"layout:/\",\"parallelSlots\":\"$undefined\",\"children\":[\"$\",\"$L5\",null,{\"children\":[\"$\",\"$L3\",null,{\"segmentMap\":{\"children\":[]},\"children\":[\"$\",\"$L4\",null,{\"id\":\"page:/\"}]}]}]}]}]],\"__layoutFlags\":{\"layout:/\":\"s\"},\"__artifactCompatibility\":{\"schemaVersion\":1,\"graphVersion\":\"app-route-graph:4uhn5s1wvoptc\",\"deploymentVersion\":\"fb1970a2-3947-401a-9008-5db63da1e1b5\",\"appElementsSchemaVersion\":1,\"rscPayloadSchemaVersion\":1,\"rootBoundaryId\":\"/\",\"renderEpoch\":null}}\n")</script><script>self.__VINEXT_RSC_CHUNKS__=self.__VINEXT_RSC_CHUNKS__||[];self.__VINEXT_RSC_CHUNKS__.push("6:I[\"6efdf509a785\",[],\"default\",1]\n1:[\"$\",\"$L6\",null,{\"params\":\"$@7\",\"searchParams\":\"$@8\"}]\n7:{}\n8:{}\n")</script><script>self.__VINEXT_RSC_DONE__=true</script>

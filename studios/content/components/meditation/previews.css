@@ -1,0 +1,4 @@
+.art { background: #eef3ef; }
+.art > img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s; }
+.styleCard:hover .art > img { transform: scale(1.035); }
+.art > span { z-index: 2; color: #26332d; border-color: #66736d; background: rgba(255,255,255,.88); backdrop-filter: blur(5px); }

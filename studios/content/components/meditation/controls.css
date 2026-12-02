@@ -1,0 +1,212 @@
+.formCard select {
+  display: block;
+  width: 100%;
+  margin-top: 9px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fcfdfc;
+  color: var(--ink);
+  padding: 14px 15px;
+  font: 14px Arial, sans-serif;
+  outline: none;
+  transition: 0.2s;
+}
+
+.formCard select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px #e6f3ed;
+}
+
+.outputChoice {
+  margin: 2px 0 22px;
+  padding: 20px;
+  border: 1px solid #d5e6dd;
+  border-radius: 4px;
+  background: #f3f8f5;
+}
+
+.outputChoice label {
+  margin-bottom: 0;
+}
+
+.formCard label .fieldHelp {
+  display: block;
+  margin: 7px 0 0;
+  color: #718079;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.churchIdentity {
+  align-items: stretch;
+}
+
+.logoChoice {
+  padding: 14px 16px;
+  border: 1px solid #d5e6dd;
+  border-radius: 4px;
+  background: #f7faf8;
+}
+
+.logoChoice > span:first-child {
+  display: block;
+}
+
+.checkLine {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 14px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.checkLine input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--green);
+}
+
+.productChoice {
+  margin: 0 0 28px;
+  padding: 0;
+  border: 0;
+}
+
+.productChoice legend {
+  margin-bottom: 12px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.productChoice legend strong {
+  color: #d66b5e;
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.productGrid button {
+  min-height: 154px;
+  padding: 19px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fcfdfc;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s, background .2s, transform .2s, box-shadow .2s;
+}
+
+.productGrid button:hover {
+  transform: translateY(-2px);
+  border-color: #a8cabb;
+}
+
+.productGrid button.active {
+  border: 2px solid var(--green);
+  background: linear-gradient(145deg, #f5fbf8, #e4f2eb);
+  box-shadow: 0 10px 26px rgba(12, 104, 76, .1);
+}
+
+.productGrid i,
+.productGrid strong,
+.productGrid span,
+.productGrid small {
+  display: block;
+}
+
+.productGrid i {
+  margin-bottom: 17px;
+  color: var(--green);
+  font: 700 11px Georgia, serif;
+  font-style: normal;
+}
+
+.productGrid strong {
+  margin-bottom: 8px;
+  font: 700 16px Georgia, "Noto Serif KR", serif;
+  letter-spacing: -.02em;
+}
+
+.productGrid span {
+  margin: 0 0 7px;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.productGrid small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.formatNotice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 2px 0 22px;
+  padding: 18px 20px;
+  border: 1px solid #d5e6dd;
+  border-left: 4px solid var(--green);
+  border-radius: 4px;
+  background: #f3f8f5;
+}
+
+.formatNotice b,
+.studySummary b {
+  font-size: 13px;
+}
+
+.formatNotice span,
+.studySummary span,
+.studySummary small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.studyChoice {
+  align-items: center;
+}
+
+.studySummary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 2px;
+}
+
+.generate div > span {
+  display: block;
+  margin-top: 5px;
+  color: #c8dfd5;
+  font-size: 11px;
+}
+
+@media (max-width: 800px) {
+  .productGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .productGrid button {
+    min-height: auto;
+  }
+
+  .productGrid i {
+    margin-bottom: 10px;
+  }
+
+  .formatNotice {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+}
