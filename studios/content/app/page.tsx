@@ -124,7 +124,7 @@ export default function Home() {
             <small>코드앤워드 연구소</small>
           </span>
         </a>
-        <a className="contact-link" href="mailto:leewha1207@gmail.com">문의: <span>leewha1207@gmail.com</span></a>
+        <a className="contact-link" href="mailto:gracewaybook@gmail.com">문의: <span>gracewaybook@gmail.com</span></a>
       </nav>
 
       <div className="content-shell" id="top">

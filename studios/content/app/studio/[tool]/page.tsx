@@ -70,8 +70,8 @@ export default async function StudioPage({
         </nav>
 
         <div className="studio-actions">
-          <a className="studio-contact" href="mailto:leewha1207@gmail.com">
-            문의: <span>leewha1207@gmail.com</span>
+          <a className="studio-contact" href="mailto:gracewaybook@gmail.com">
+            문의: <span>gracewaybook@gmail.com</span>
           </a>
           <a className="studio-home" href="/">통합 화면</a>
         </div>

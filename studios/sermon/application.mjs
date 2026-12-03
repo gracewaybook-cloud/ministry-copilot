@@ -1127,7 +1127,7 @@ function S({
             children: [
               (0, a.jsx)(`a`, {
                 className: `contact-link`,
-                href: `mailto:leewha1207@gmail.com`,
+                href: `mailto:gracewaybook@gmail.com`,
                 children: `문의`,
               }),
               (0, a.jsx)(`a`, {
@@ -1335,7 +1335,7 @@ function E() {
                 }),
                 (0, a.jsxs)(`a`, {
                   className: `home-contact`,
-                  href: `mailto:leewha1207@gmail.com`,
+                  href: `mailto:gracewaybook@gmail.com`,
                   children: [
                     (0, a.jsx)(`span`, {
                       className: `contact-label`,
@@ -1343,7 +1343,7 @@ function E() {
                     }),
                     (0, a.jsx)(`span`, {
                       className: `contact-email`,
-                      children: `leewha1207@gmail.com`,
+                      children: `gracewaybook@gmail.com`,
                     }),
                   ],
                 }),
@@ -3622,8 +3622,8 @@ function M() {
         className: `footer-contact`,
         children: [
           (0, a.jsx)(`a`, {
-            href: `mailto:leewha1207@gmail.com`,
-            children: `문의: leewha1207@gmail.com`,
+            href: `mailto:gracewaybook@gmail.com`,
+            children: `문의: gracewaybook@gmail.com`,
           }),
           (0, a.jsx)(`span`, {
             className: `footer-support-account`,
