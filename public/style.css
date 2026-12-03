@@ -44,7 +44,7 @@ a:focus-visible { outline: 3px solid #ffd5b8; outline-offset: 5px; }
 .hero h1 { font-size: clamp(40px, 6vw, 72px); letter-spacing: -.072em; line-height: 1.12; margin: 0; word-break: keep-all; }
 .hero p { margin: 20px 0 0; color: #f7e4da; font-size: clamp(16px, 2vw, 20px); line-height: 1.65; word-break: keep-all; }
 .hero .english-title { margin-top: 12px; color: #efc6b1; font-size: clamp(18px, 2.5vw, 28px); font-weight: 650; line-height: 1.3; }
-.portals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-bottom: clamp(40px, 7vh, 72px); }
+.portals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding-bottom: clamp(40px, 7vh, 72px); }
 .portal {
   display: block;
   min-height: 240px;
@@ -63,6 +63,9 @@ a:focus-visible { outline: 3px solid #ffd5b8; outline-offset: 5px; }
 .portal-label { color: #efc6b1; font-size: 14px; font-weight: 700; }
 .portal h2 { font-size: clamp(23px, 2.65vw, 30px); letter-spacing: -.053em; line-height: 1.23; margin: 14px 0 9px; word-break: keep-all; }
 .portal p { color: #f7e4da; font-size: 16px; line-height: 1.65; margin: 0; word-break: keep-all; }
+@media (max-width: 1050px) {
+  .portals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 850px) {
   .backdrop { background-position: 68% center; }
   .backdrop::before {
