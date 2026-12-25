@@ -2,8 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import "./controls.css";
+import handmadeStyles from "./handmade-styles.json";
 
-type Style = { id: string; name: string; tag: string; desc: string; swatch: string; rules: string };
+type Style = { id: string; name: string; tag: string; desc: string; swatch: string; rules: string; preview?: string };
 
 const styles: Style[] = [
   {
@@ -98,6 +99,16 @@ Build a cozy, clean, handcrafted storybook world with flat decorative wallpaper,
 Use calm, balanced, intimate compositions and quiet interactions. Characters may sit, stand, face forward, look upward or sideways, or interact gently in slightly stiff but expressive poses. For biblical or historical scenes, adapt clothing, architecture, landscapes, crowds, disciples, soldiers, priests, children, and elders to the requested era while keeping the same elongated faces, huge white eyes, tiny mouths, pointed noses, simplified bodies, chunky hair, clean surfaces, flat composition, and awkward charm. Never turn the scene into a realistic Bible painting, cinematic history scene, glossy religious illustration, or parchment-style artwork.` },
   { id:"sketchline", name:"스케치라인 동화풍", tag:"CHURCH · SKETCH LINE", desc:"가늘고 불규칙한 검은 펜선과 코랄 수채화 얼룩, 넓은 흰 여백으로 따뜻한 성경 장면을 담습니다.", swatch:"sketchline", rules:"" },
 ];
+
+styles.push(...handmadeStyles.map((style) => ({
+  id: style.id,
+  name: style.name,
+  tag: "HANDMADE ART",
+  desc: style.description,
+  swatch: "handmade",
+  preview: style.image,
+  rules: style.prompt,
+})));
 
 const styleFourPrompt = `사용자가 제시하는 모든 장면과 스토리를 아래에서 정의하는 3D 캐릭터 스타일로 표현하라. 장면과 시대, 장소, 직업, 연령은 자유롭게 변경할 수 있지만, 인물은 3D 캐릭터 스타일을 반드시 유지한다. 사용자가 외국인이나 특정 인종을 별도로 요청하지 않는 한 모든 등장인물은 현대 한국인의 얼굴 특징과 분위기를 가진다. 캐릭터의 조형 언어와 렌더링 방식은 어떤 장면에서도 바뀌지 않으며, 모든 이미지는 하나의 애니메이션 세계관에서 제작된 것처럼 통일감을 유지한다.
 
@@ -446,7 +457,7 @@ export default function Home() {
 
     <section id="styles" className="stylesSection">
       <div className="sectionIntro"><span>02</span><div><h2>삽화의 결을 선택하세요</h2><p>원래 제공된 화풍 지침을 바꾸지 않고 {activeProduct}의 삽화 영역에 적용합니다.</p></div></div>
-      <div className="styleGrid">{allStyles.map((s,idx)=><button key={s.id} className={`styleCard ${selected===s.id?"chosen":""}`} onClick={()=>selectStyle(s.id)}><div className={`art ${s.swatch}`}><span>{idx+1}</span>{s.id.startsWith("custom-")?<div className="people"><i/><i/><i/></div>:<img src={`./styles/${s.id}.png`} alt={`${s.name} 삽화 예시`} />}</div><div className="styleCopy"><small>{s.tag}</small><h3>{s.name}</h3><p>{s.desc}</p><b>{selected===s.id?"✓ 선택됨":"이 스타일 선택"}</b></div></button>)}
+      <div className="styleGrid">{allStyles.map((s,idx)=><button key={s.id} className={`styleCard ${selected===s.id?"chosen":""}`} onClick={()=>selectStyle(s.id)}><div className={`art ${s.swatch}`}><span>{idx+1}</span>{s.id.startsWith("custom-")?<div className="people"><i/><i/><i/></div>:<img src={s.preview || `./styles/${s.id}.png`} alt={`${s.name} 삽화 예시`} />}</div><div className="styleCopy"><small>{s.tag}</small><h3>{s.name}</h3><p>{s.desc}</p><b>{selected===s.id?"✓ 선택됨":"이 스타일 선택"}</b></div></button>)}
         <button className="addCard" onClick={()=>setShowAdd(true)}><i>＋</i><strong>새 삽화 스타일 추가</strong><span>새로운 지침을 붙여 넣어 선택지로 만드세요</span></button></div>
     </section>
 

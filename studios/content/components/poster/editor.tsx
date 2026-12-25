@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import PosterPreview from "./preview";
+import { buildHanjiCollagePrompt, hanjiCollageDefaultRatio } from "./hanji-collage-prompt";
 import { minimalPenGuide } from "./minimal-pen-guide";
 import { defaultIllustrationRatio, illustrationRatioPrompt, normalizeIllustrationRatio, supportsIllustrationRatio } from "./illustration-layout";
 
@@ -31,7 +32,7 @@ const styles: Style[] = [
   { id: 5, name: "다큐멘터리 자연 풍경 타이틀형", short: "NATURE DOC", core: "전면 시네마틱 실사 풍경과 대형 한 줄 제목, 대표 피사체가 결합된 영화적 포스터", composition: "화면 전체에 사용자가 선택한 숲속·해변·강·도시·산맥·호수 등의 시네마틱 실사 풍경을 사용한다. 상단 20~25%의 하늘·안개·구름·원경에는 짧은 보조 문구를 절제해 배치하고, 중앙에는 이전에 사용하던 원래 크기의 대형 메인 제목을 반드시 한 줄로 둔다. 메인 제목은 줄바꿈하지 않으며, 길면 자간과 압축 비율을 조정해 한 줄을 유지한다. 제목 일부와 선택한 풍경의 대표 피사체가 자연스럽게 겹치게 한다. 하단에는 큰 날짜와 일정·장소·참여 정보를 3~4열의 가는 그리드로 정리하되 풍경을 완전히 가리는 불투명 패널은 사용하지 않는다.", type: "핵심 제목은 굵고 폭이 넓은 블록형 고딕 인상으로 흰색 또는 밝은 크림색을 사용하고, 50% 축소 이전의 원래 대형 크기로 복원하여 반드시 한 줄로 표현한다. 포스터 비율에 맞춰 제목이 주요 시각 요소로 충분히 크게 보이게 하되 가장자리 안전 여백을 지킨다. 약한 어두운 그림자만 허용하고 과도한 외곽선·금속 질감·입체 효과는 금지한다. 보조 문구는 단정한 명조 또는 얇은 고딕, 하단 정보는 높은 가독성의 현대적 고딕으로 구분한다.", color: "별도의 시간대·계절 요청이 없으면 사진 고유의 자연색을 살린 밝고 선명한 주간 색감으로 표현한다. 맑은 푸른 하늘, 깨끗한 녹색과 청록, 투명한 물빛, 중성적인 흰색을 중심으로 시네마틱한 깊이와 또렷한 디테일을 유지한다. 황혼·노을·골든아워가 명시된 경우에만 따뜻한 빛을 제한적으로 사용하며, 진한 노랑·주황·호박색·세피아·황토색 필터나 화면 전체를 덮는 누런 안개는 사용하지 않는다. 제목 뒤 명도만 부분적으로 낮춰 가독성을 확보한다.", best: "수련회·캠프·걷기행사·환경행사·휴양·문화축제" },
   { id: 6, name: "다채로운 하늘의 야외 페스티벌형", short: "PANORAMA", core: "밝은 자연 속 다층 파노라마 행사 풍경 삽화", composition: "기본 배경은 일러스트 스타일의 숲속, 잔디가 넓게 펼쳐진 들판 또는 밝은 공원 중 행사에 가장 어울리는 장면으로 구성한다. 상단 35~45%는 맑은 하늘과 나뭇잎 또는 탁 트인 여백, 중간은 숲·초원·공원 원경, 하단은 자연스럽게 이어지는 행사 공간으로 구성한다. 여러 프로그램을 작은 이야기처럼 분산하고 정보 패널은 2~3열로 정리한다.", type: "상단 제목은 좁고 높은 산세리프를 사용하되 현재 제목 크기의 70% 수준으로 축소한다. 세부 정보는 읽기 쉬운 반투명 패널에 정돈한다.", color: "맑은 하늘색과 밝은 초록색을 중심으로 계절에 맞는 자연색과 행사 포인트색을 조화롭게 연결한다.", best: "수련회·야외예배·문화축제" },
   { id: 7, name: "광활한 자연 여백 타이포그래피형", short: "VAST NATURE", core: "우주·하늘·자연 풍경의 깊은 여백", composition: "화면 65~75%를 광활한 풍경의 빈 공간으로 둔다. 제목은 복잡하지 않은 영역에 집중하고, 하단 실루엣은 높이 20~30% 이내로 낮게 제한한다.", type: "굵고 단정한 고딕체. 행간을 좁혀 제목을 하나의 덩어리로 만들고 핵심 단어 하나만 포인트 색으로 강조한다.", color: "풍경 고유색, 밝은 본문색, 따뜻한 강조색 1개, 짙은 하단 실루엣. 3~4색 이내.", best: "비전·기도·선교·소망" },
-  {"id": 8, "name": "한지 산수 콜라주 감성형", "short": "PAPER LANDSCAPE", "core": "넓은 미색 여백과 찢은 한지 질감의 초록 산 능선, 작은 명조 제목", "composition": "상단과 왼쪽 약 40~50%를 따뜻한 백색의 넓은 여백으로 남긴다. 왼쪽 상단에는 작은 행사명을, 그 아래에는 절제된 크기의 명조 제목과 짧은 소개를 왼쪽 정렬한다. 중간 왼쪽에는 날짜·장소·주요 안내를 넉넉한 행간으로 세로 배치한다. 오른쪽 위에서 왼쪽 아래로 사선으로 이어지는 여러 겹의 산 능선을 배치하고 각 층의 가장자리는 자연스럽게 찢어진 종이처럼 만든다. 중경에는 작은 나무 한 그루와 꼭 필요한 경우에만 아주 작은 산책 인물을 두어 규모감을 표현한다. 오른쪽 상단의 작은 주홍빛 해와 몇 마리 새는 주제에 어울릴 때만 절제하여 사용한다. 가로형도 넓은 글자 여백과 사선 산 능선의 균형을 유지한다.", "type": "가늘고 우아한 한국어 명조를 기본으로 한다. 제목은 여백 속에 작고 선명하게, 정보는 충분히 읽히는 크기로 간격을 넉넉하게 배치한다. 굵은 블록 고딕이나 초대형 제목을 기본 적용하지 않는다. 사용자 서체·제목·본문 크기 선택을 우선한다.", "color": "깨끗한 미색 한지 바탕, 옅은 세이지·회녹색·이끼색·짙은 숲색의 산 능선을 겹친다. 찢은 한지와 식물 섬유의 결, 반투명하게 얇은 종이 층, 자연스러운 점박이와 미세한 색 조각을 살린다. 차콜 글자와 작은 주홍 포인트만 더한다. 누런 세피아 필터·강한 그림자·사진 같은 산·광택 3D는 사용하지 않는다.", "best": "묵상·수련회·산책·기도회·문화행사·쉼"},
+  { id: 8, name: "한지 콜라주 감성형", short: "HANJI COLLAGE", core: "전통 한지의 섬유 질감과 동양적 여백, 정제된 명조 제목", composition: "주제에 맞는 소재를 비대칭으로 배치하고 밝은 한지 여백으로 시선의 흐름을 만든다.", type: "자간이 넉넉한 우아한 한글 명조체", color: "따뜻한 아이보리와 행사에 맞는 저채도 색상", best: "문화예술·전시·인문학·교회 행사" },
   { id: 9, name: "초대형 아웃라인 타이틀 공고형", short: "OUTLINE NOTICE", core: "두꺼운 외곽선의 로고형 제목과 중앙 포인트 띠를 결합한 공고", composition: "상단 절반은 선택한 분위기에 맞는 강한 주조색으로 채우고 현재 크기의 70%로 축소한 굵은 제목을 중앙에 둔다. 제목 가운데를 분위기 팔레트의 강조색 띠가 가로지르며 연도·부제·기관명을 담는다. 제목 뒤에는 큰 원형 또는 아치형 색상 면, 아래에는 행사 대상자 군상 일러스트를 배치한다. 하단의 밝은 정보 영역은 모집 정보를 좌우 2열로 정리하고 맨 아래에 기관명과 로고 영역을 둔다. QR 코드나 웹사이트 정보는 실제 자료가 있을 때만 상단 한쪽에 배치한다.", type: "제목은 매우 굵고 둥근 고딕 인상으로 표현하되 현재 제목 크기의 70% 수준으로 축소한다. 밝은 글자에 주조 배경색 계열의 두꺼운 외곽선과 약한 그림자를 더해 하나의 배지·로고처럼 만든다. 부제는 대비가 강한 색상 띠 안에 두고, 하단 항목명은 작은 색상 라벨, 날짜·이메일 등 핵심 정보는 강조색으로 구분한다.", color: "파란색으로 고정하지 않는다. 사용자가 선택한 전체 분위기에 맞춰 상단 주조색, 제목 외곽선, 포인트 띠, 인물 의상과 하단 라벨의 색을 하나의 팔레트로 함께 변경한다. 하단은 흰색·아이보리 등 밝은 중성색으로 유지하여 가독성을 확보한다.", best: "공모전·대회·콘텐츠 모집·공모사업" },
   { id: 10, name: "전통 장식 특별예배형", short: "CEREMONIAL", core: "옅은 풍경과 대칭 테두리의 격식", composition: "가는 사방 테두리와 네 모서리의 대칭 장식, 완전한 중앙 정렬을 사용한다. 연도·부제·예배 제목·성경 구절·일시·교회명 순서로 배열한다.", type: "전통 명조체나 붓글씨 계열을 사용하되 핵심 예배 제목은 현재 크기의 70% 수준으로 축소한다. 연도는 가늘고 크게, 영문 부제는 단정한 산세리프를 사용한다.", color: "흰색, 회청색, 짙은 청색, 적갈색 또는 절제된 금색. 배경 풍경의 채도는 낮춘다.", best: "신년·창립·임직·기념예배" },
   { id: 11, name: "미니멀 라인 아이콘 일정표형", short: "LINE SCHEDULE", core: "넓은 흰 여백과 대형 제목·시간표를 작은 라인 아이콘이 감싸는 구성", composition: "상단과 중앙에 큰 제목을 두고 위아래에 굵은 가로 구분선을 긋는다. 제목 아래 날짜와 장소를 중앙 정렬하고, 중하단 시간표는 좌우 2열 또는 세로 타임라인으로 구성한다. 시계 아이콘을 일정표 중심에 두고 하단에는 산·나무·도시의 선형 풍경, 가장자리에는 구름·새·열기구를 낮은 밀도로 배치한다.", type: "제목은 굵고 기울어진 산세리프 또는 압축 고딕. 시간은 굵게, 프로그램명은 보통 굵기, 장소와 설명은 가는 서체로 구분한다.", color: "흰색 또는 매우 밝은 회색 바탕, 짙은 차콜·네이비 글자, 노란색 아이콘과 빨강·분홍 일정 포인트. 3~4색 이내.", best: "세미나 일정·수련회 프로그램·워크숍" },
@@ -215,14 +216,16 @@ export default function Home() {
   const [sampleAccent, setSampleAccent] = useState("스타일과 분위기에 맞게 자동 추천");
   const [newStyleTitleColor, setNewStyleTitleColor] = useState("스타일과 분위기에 맞게 자동 추천");
   const [newStyleBackgroundColor, setNewStyleBackgroundColor] = useState("스타일과 분위기에 맞게 자동 추천");
+  const [hanjiRatio, setHanjiRatio] = useState(hanjiCollageDefaultRatio);
+  const [hanjiAudience, setHanjiAudience] = useState("");
   const [data, setData] = useState({
-    title: "", event: "", verse: "", date: "", place: "", host: "", desc: "", symbol: "",
+    title: "", event: "", subtitle: "", verse: "", date: "", place: "", host: "", desc: "", symbol: "",
     audience: "대학·청년", mood: "감성적이고 깊이 있는", ratio: "A3 세로형", sky: "별과 은하수가 펼쳐진 밤하늘", language: "한국어", detail: "균형 있게",
   });
 
   const style = styles[selected - 1];
   const update = (key: string, value: string) => setData((d) => ({ ...d, [key]: value }));
-  const required = [data.title, data.event, data.date, data.place];
+  const required = selected === 8 ? [data.title] : [data.title, data.event, data.date, data.place];
   const completeness = Math.round((required.filter(Boolean).length / required.length) * 100);
 
   const updateSchedule = (index: number, key: keyof ScheduleRow, value: string) => {
@@ -247,7 +250,9 @@ export default function Home() {
   };
 
   const resetAll = () => {
-    setData((d) => ({ ...d, title: "", event: "", verse: "", date: "", place: "", host: "", desc: "", symbol: "", ratio: "A3 세로형" }));
+    setData((d) => ({ ...d, title: "", event: "", subtitle: "", verse: "", date: "", place: "", host: "", desc: "", symbol: "", ratio: "A3 세로형" }));
+    setHanjiRatio(hanjiCollageDefaultRatio);
+    setHanjiAudience("");
     setScheduleMode("없음");
     setScheduleRows([{ time: "", program: "", person: "", note: "" }]);
     setHasFiles("없음");
@@ -290,6 +295,19 @@ export default function Home() {
     const fileSection = hasFiles === "있음"
       ? `\n[첨부파일 참고 규칙]\n- 첨부 예정 파일: ${fileNames.length ? fileNames.join(", ") : "[TXT·PDF·그림 파일을 함께 첨부]"}\n- 파일의 역할: ${fileRole}\n- 활용 방법: ${fileUse}\n- 이 프롬프트와 함께 첨부된 파일을 먼저 확인한 뒤, 파일에서 명확하게 확인되는 내용만 사용하라.\n- 확인되지 않는 정보는 추측하거나 새로 만들지 말라.\n- 파일과 사용자의 직접 입력 내용이 다를 경우 사용자가 직접 입력한 최신 정보를 우선하라.`
       : "";
+    if (selected === 8) {
+      const program = scheduleMode === "직접 입력"
+        ? scheduleRows.map((row) => [row.time, row.program, row.person, row.note].map((value) => value.trim()).filter(Boolean).join(" · ")).filter(Boolean).join("\n")
+        : "";
+      const attachments = hasFiles === "있음" && fileNames.length > 0
+        ? fileSection + (scheduleMode === "첨부파일 참고" ? scheduleSection : "")
+        : "";
+      return buildHanjiCollagePrompt({
+        event: data.event, title: data.title, subtitle: data.subtitle, desc: data.desc,
+        date: data.date, place: data.place, program, audience: hanjiAudience, host: data.host,
+        background: data.symbol, ratio: hanjiRatio,
+      }, attachments);
+    }
     const designSection = designMode !== "선택한 포스터 스타일에 맡기기" || designRequest
       ? `\n[사용자의 특별 디자인 요청]\n- 디자인 방식: ${designMode}\n- 구체적인 요청: ${designRequest || "[특별 요청 내용을 입력]"}\n- 참고 이미지 활용 강도: ${referenceStrength}\n- 사용자가 요청한 색상, 구도, 분위기와 금지사항을 우선 반영하되 정보의 가독성과 포스터의 균형을 유지하라.\n- 참고 이미지의 기존 행사 문구를 복사하지 말고, 디자인 문법만 참고하여 새로운 행사 정보로 다시 구성하라.`
       : "";
@@ -380,12 +398,6 @@ ${selected === 3 ? `
 - 아래 원문은 삽화 영역의 얼굴·5~6등신 비례·선·검정 채움·행동·소품을 정하는 최우선 지침이다. 원문의 글자 금지는 삽화 내부에만 적용하며 포스터 제목과 행사 정보는 별도의 편집 텍스트로 반드시 배치한다.
 - 원문의 기본 16:9는 삽화 장면 구성의 기본값이다. 전체 포스터는 위에서 사용자가 선택한 제작 규격을 따르고, 인물 전신을 자르거나 찌그러뜨리지 않게 여백 안에 배치한다.
 ${minimalPenGuide}` : ""}
-${selected === 8 ? `
-[8번 한지 산수 콜라주 — 반드시 적용]
-- 인물 중심의 교육 카드·정보 패널·채색 그림책 스타일을 사용하지 않는다. 주된 시각 요소는 사선으로 이어지는 초록 산 능선과 넓은 미색 여백이다.
-- 산은 사진이나 수채화 풍경이 아니라 섬유가 보이는 찢은 한지 조각과 반투명 종이 층을 겹친 산수 콜라주로 제작한다. 종이의 불규칙한 가장자리와 섬유 결을 유지한다.
-- 인물은 행사의 의미에 꼭 필요할 때만 산길을 걷는 작은 실루엣으로 표현하고 초상·큰 캐릭터·군중을 추가하지 않는다. 작은 나무와 새도 낮은 밀도로 절제한다.
-- 제목과 날짜·장소는 왼쪽의 빈 종이 공간에 배치하며 산의 질감 위에 글자를 얹지 않는다. 참고 이미지의 한자·중국어·영문·도장·날짜·장소를 복사하거나 가짜 문구를 만들지 않는다. 사용자 정보만 정확하게 넣는다.` : ""}
 ${selected === 17 ? `
 [17번 하늘·폴라로이드 사진 콜라주 — 반드시 적용]
 - 하늘·구름·야외 풍경과 하단의 흰 폴라로이드 사진, 가로 끈과 나무 집게, 상단 큰 제목을 중심으로 구성한다. 캐릭터 군상·손팻말·동그란 색상 면 캠페인 구성을 사용하지 않는다.
@@ -436,7 +448,7 @@ ${scheduleSection}${fileSection}${designSection}${backgroundSection}
 - 텍스트 뒤에는 충분한 명암 대비와 비어 있는 공간 확보
 - 로고나 워터마크, 의미 없는 영어, 가짜 글자, 불필요한 장식 금지
 - 지나치게 어둡거나 탁하지 않게 하고, 인쇄와 모바일 화면 모두에서 읽기 쉽게 제작`;
-  }, [data, selected, style, documentaryLandscape, festivalBackground, titleSize, bodySize, illustrationScale, sampleAccent, material, customMaterial, fontStyle, newStyleTitleColor, newStyleBackgroundColor, scheduleMode, scheduleRows, hasFiles, fileNames, fileRole, fileUse, designMode, designRequest, referenceStrength, backgroundMode, backgroundRequest, titleSpace, backgroundBrightness, backgroundFocus, readabilityLayer]);
+  }, [data, selected, style, hanjiRatio, hanjiAudience, documentaryLandscape, festivalBackground, titleSize, bodySize, illustrationScale, sampleAccent, material, customMaterial, fontStyle, newStyleTitleColor, newStyleBackgroundColor, scheduleMode, scheduleRows, hasFiles, fileNames, fileRole, fileUse, designMode, designRequest, referenceStrength, backgroundMode, backgroundRequest, titleSpace, backgroundBrightness, backgroundFocus, readabilityLayer]);
 
   const copyPrompt = async () => {
     await navigator.clipboard.writeText(prompt);
@@ -507,21 +519,22 @@ ${scheduleSection}${fileSection}${designSection}${backgroundSection}
                   <legend><span>A</span> 직접 입력 <small>행사마다 달라지는 내용을 작성하세요</small></legend>
                   <div className="form-grid">
                     <label className="wide">핵심 제목 <b>필수</b><input value={data.title} onChange={(e) => update("title", e.target.value)} placeholder="예: 다시, 복음 앞에" /></label>
-                    <label>행사명 <b>필수</b><input value={data.event} onChange={(e) => update("event", e.target.value)} placeholder="예: 청년 여름수련회" /></label>
-                    <label>성경 본문·주제 구절<input value={data.verse} onChange={(e) => update("verse", e.target.value)} placeholder="예: 로마서 1:16" /></label>
-                    <label>날짜와 시간 <b>필수</b><input value={data.date} onChange={(e) => update("date", e.target.value)} placeholder="예: 2026. 8. 14–16" /></label>
-                    <label>장소 <b>필수</b><input value={data.place} onChange={(e) => update("place", e.target.value)} placeholder="예: 은혜수양관" /></label>
+                    <label>행사명 {selected !== 8 && <b>필수</b>}<input value={data.event} onChange={(e) => update("event", e.target.value)} placeholder="예: 청년 여름수련회" /></label>
+                    {selected === 8 ? <label>부제목<input value={data.subtitle} onChange={(e) => update("subtitle", e.target.value)} /></label> : <label>성경 본문·주제 구절<input value={data.verse} onChange={(e) => update("verse", e.target.value)} placeholder="예: 로마서 1:16" /></label>}
+                    <label>날짜와 시간 {selected !== 8 && <b>필수</b>}<input value={data.date} onChange={(e) => update("date", e.target.value)} placeholder="예: 2026. 8. 14–16" /></label>
+                    <label>장소 {selected !== 8 && <b>필수</b>}<input value={data.place} onChange={(e) => update("place", e.target.value)} placeholder="예: 은혜수양관" /></label>
                     <label className="wide">행사 소개<textarea value={data.desc} onChange={(e) => update("desc", e.target.value)} placeholder="행사의 목적과 전달할 메시지를 1–2문장으로 입력하세요." /></label>
                     <label>주최·주관 <small>결과물에는 기관명만 표시</small><input value={data.host} onChange={(e) => update("host", e.target.value)} placeholder="예: 은혜로교회 대학청년부" /></label>
-                    <label>상징 요소<input value={data.symbol} onChange={(e) => update("symbol", e.target.value)} placeholder="예: 빛을 바라보는 청년들" /></label>
+                    <label>{selected === 8 ? "배경 및 삽화 주제" : "상징 요소"}<input value={data.symbol} onChange={(e) => update("symbol", e.target.value)} placeholder="예: 빛을 바라보는 청년들" /></label>
                   </div>
                 </fieldset>
 
                 <fieldset>
                   <legend><span>B</span> 선택 설정 <small>버튼과 목록에서 간편하게 고르세요</small></legend>
                   <div className="form-grid selects">
-                    <label>사용 대상<select value={data.audience} onChange={(e) => update("audience", e.target.value)}><option>유치부·어린이</option><option>청소년</option><option>대학·청년</option><option>장년</option><option>전교인</option><option>지역 주민·새가족</option><option>교역자·교사</option></select></label>
-                    <label>포스터 규격<select value={data.ratio} onChange={(e) => update("ratio", e.target.value)}><option>A3 세로형</option><option>세로형 2:3 (인쇄 포스터)</option><option>A3 가로형</option><option>정사각형 1:1 (SNS)</option><option>세로형 4:5 (인스타그램)</option><option>가로형 16:9 (스크린)</option><option>스토리형 9:16</option></select></label>
+                    {selected === 8 ? <label>대상<input value={hanjiAudience} onChange={(e) => setHanjiAudience(e.target.value)} placeholder="예: 청소년" /></label> : <label>사용 대상<select value={data.audience} onChange={(e) => update("audience", e.target.value)}><option>유치부·어린이</option><option>청소년</option><option>대학·청년</option><option>장년</option><option>전교인</option><option>지역 주민·새가족</option><option>교역자·교사</option></select></label>}
+                    <label>포스터 규격<select value={selected === 8 ? hanjiRatio : data.ratio} onChange={(e) => selected === 8 ? setHanjiRatio(e.target.value) : update("ratio", e.target.value)}><option>A3 세로형</option>{selected === 8 && <><option>A4 세로형</option><option>A4 가로형</option></>}<option>세로형 2:3 (인쇄 포스터)</option><option>A3 가로형</option><option>정사각형 1:1 (SNS)</option><option>세로형 4:5 (인스타그램)</option><option>가로형 16:9 (스크린)</option><option>스토리형 9:16</option></select></label>
+                    {selected !== 8 && <>
                     <label>전체 분위기<select value={data.mood} onChange={(e) => update("mood", e.target.value)}><option>감성적이고 깊이 있는</option><option>밝고 따뜻한</option><option>도전적이고 역동적</option><option>경건하고 장엄한</option><option>친근하고 즐거운</option><option>전문적이고 지적인</option><option>차분하고 품위 있는</option></select></label>
                     <label>정보 밀도<select value={data.detail} onChange={(e) => update("detail", e.target.value)}><option>핵심만 간결하게</option><option>균형 있게</option><option>프로그램까지 상세하게</option></select></label>
                     <label className="wide">제목 글자 스타일
@@ -621,6 +634,7 @@ ${scheduleSection}${fileSection}${designSection}${backgroundSection}
                         <span className="select-help">선택한 색이 포스터 전체의 주조 배경색이 됩니다.</span>
                       </label>
                     </>}
+                    </>}
                   </div>
                 </fieldset>
 
@@ -691,7 +705,7 @@ ${scheduleSection}${fileSection}${designSection}${backgroundSection}
                   {hasFiles === "있음" && <div className="attachment-warning"><b>꼭 확인하세요</b><p>이 사이트는 파일명과 사용 지침을 프롬프트에 반영합니다. 프롬프트를 사용할 때 선택한 동일 파일을 AI 이미지 제작 화면에도 함께 첨부해야 파일 내용을 참고할 수 있습니다.</p></div>}
                 </fieldset>
 
-                <fieldset className={`design-disclosure ${isDesignOpen ? "open" : ""}`}>
+                {selected !== 8 && <fieldset className={`design-disclosure ${isDesignOpen ? "open" : ""}`}>
                   <legend className="sr-only">특별 디자인·배경 요청</legend>
                   <button
                     type="button"
@@ -747,7 +761,7 @@ ${scheduleSection}${fileSection}${designSection}${backgroundSection}
                     <label>배경 선명도<select value={backgroundFocus} onChange={(e) => setBackgroundFocus(e.target.value)}><option>자연스럽게 선명하게</option><option>제목 영역만 약간 흐리게</option><option>전체를 부드럽게</option></select></label>
                     <label className="wide">글자 가독성 보정<select value={readabilityLayer} onChange={(e) => setReadabilityLayer(e.target.value)}><option>필요할 때만 자연스럽게 적용</option><option>보정막 없음</option><option>밝은 반투명막</option><option>어두운 반투명막</option><option>부드러운 그라데이션</option></select></label>
                   </div>}
-                </fieldset>
+                </fieldset>}
               </div>
 
               <aside className="prompt-panel">
