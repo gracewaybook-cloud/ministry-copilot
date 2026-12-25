@@ -28,7 +28,7 @@ await cp(join(studio, "dist/client"), content, {
 function prefixAssets(text) {
   return text
     .replace(/url\((['"]?)\/(?!\/)/g, "url($1/content/")
-    .replace(/(["'`])\/(?=mirrors\/|fonts\/|poster\/|code-word-lab-[a-z-]+\.png)/g, "$1/content/");
+    .replace(/(["'`])\/(?=mirrors\/|fonts\/|poster\/|illustration-style-library\/|code-word-lab-[a-z-]+\.png)/g, "$1/content/");
 }
 
 // The studio shells use plain navigation; interactive tools run in their own pages.
@@ -60,7 +60,7 @@ for (const entry of await readdir(content, { recursive: true, withFileTypes: tru
     const html = await readFile(file, "utf8");
     const patched = html.replaceAll("https://slide-prompt-maker.leewha1207.chatgpt.site/fonts/", "/content/fonts/");
     await writeFile(file, patched);
-  } else if (/\.css$/.test(relative) || /^(?:mirrors\/|poster\/).*\.js$/.test(relative)) {
+  } else if (/\.css$/.test(relative) || /^(?:mirrors\/|poster\/|illustration-style-library\/).*\.js$/.test(relative)) {
     const text = await readFile(file, "utf8");
     const patched = prefixAssets(text);
     if (patched !== text) await writeFile(file, patched);

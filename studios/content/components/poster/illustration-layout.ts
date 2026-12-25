@@ -1,4 +1,4 @@
-export const illustrationStyles = [9, 12, 15, 16, 17] as const;
+export const illustrationStyles = [9, 12, 15, 16] as const;
 export const defaultIllustrationRatio = 40;
 export const supportsIllustrationRatio = (style: number) =>
   (illustrationStyles as readonly number[]).includes(style);
