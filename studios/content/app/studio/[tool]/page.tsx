@@ -20,7 +20,7 @@ const studios = {
   },
   slides: {
     title: "설교 슬라이드",
-    src: "/mirrors/slides/index.html",
+    src: "/mirrors/slides/studio.html",
   },
 } as const;
 

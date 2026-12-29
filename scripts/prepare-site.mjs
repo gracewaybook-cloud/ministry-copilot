@@ -56,6 +56,9 @@ for (const entry of await readdir(content, { recursive: true, withFileTypes: tru
   if (relative === "poster/index.html") {
     const html = await readFile(file, "utf8");
     await writeFile(file, html.replace(/\b(src|href)="\/poster\//g, '$1="/content/poster/'));
+  } else if (relative === "mirrors/slides/renewal.html") {
+    const html = await readFile(file, "utf8");
+    await writeFile(file, prefixAssets(html));
   } else if (relative === "mirrors/slides/index.html") {
     const html = await readFile(file, "utf8");
     const patched = html.replaceAll("https://slide-prompt-maker.leewha1207.chatgpt.site/fonts/", "/content/fonts/");
