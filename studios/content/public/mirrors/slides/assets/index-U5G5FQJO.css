@@ -9,3 +9,5 @@
 .preset-grid .swatch-monoEditorialFull,.preset-grid .swatch-aquaMinimalFull,.preset-grid .swatch-grayInfographicFull{height:auto;aspect-ratio:16/10}
 .preset-grid .style-card b{font-size:14px;line-height:1.4}
 .preset-grid .style-card small{font-size:12px;line-height:1.4}
+
+.swatch-renewalCinematicFull{background:#082A3A url(../renewal-cinematic-reference.webp) center top/100% auto no-repeat}.swatch-renewalWatercolorFull{background:#FAF8F1 url(../renewal-watercolor-reference.webp) center/contain no-repeat}.swatch-renewalHanjiFull{background:#fff url(../renewal-hanji-collage-reference.webp) center/contain no-repeat}.swatch-renewalCinematicFull i,.swatch-renewalWatercolorFull i,.swatch-renewalHanjiFull i{display:none!important}

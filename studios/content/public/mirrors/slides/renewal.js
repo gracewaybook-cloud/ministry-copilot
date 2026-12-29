@@ -1,11 +1,12 @@
+import { buildRenewalStyleLock } from "./renewal-style-guides.js?v=20261229-7";
 "use strict";
 const $=id=>document.getElementById(id);
 const effects=["페이드 인·아웃","슬라이드 이동","텍스트 순차 등장","핵심 단어 강조","이미지 확대·축소","모핑 전환","패럴랙스 효과","타이포그래피 모션","인포그래픽 애니메이션","지도 이동 및 경로 표시","배경 파티클 효과","빛과 조명 효과"];
 const initial=[0,2,3,4,5];
 effects.forEach((name,i)=>{const l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.value=name;c.checked=initial.includes(i);l.append(c,document.createTextNode(name));$("effects").append(l)});
 const previews={"AI 자동 추천":"slide-maker-blue-hour-hero.png","기존 디자인 정체성 유지":"reference-aqua-minimal.png","프리미엄 미니멀":"reference-mono-editorial.png","시네마틱":"renewal-cinematic-reference.webp","모던 에디토리얼":"mono-line-editorial-reference.png","디지털 모던":"real-photo-glass-reference.png","감성 수채화":"renewal-watercolor-reference.webp","성경 고전 아트":"black-ink-reference.png","유스 & 트렌디":"color-learning-photo-reference.png","3D 캐릭터 일러스트":"illustration-previews/modern-korean-3d.png","인포그래픽":"reference-gray-infographic.png","한지 & 아트 콜라주":"renewal-hanji-collage-reference.webp"};
-function styleChanged(){const value=$("style").value;$("custom-style").classList.toggle("hidden",!["참고 디자인 이미지 기반","사용자 직접 입력"].includes(value));const p=previews[value];$("style-preview").classList.toggle("hidden",!p);$("style-preview").classList.toggle("portrait-reference",["시네마틱","한지 & 아트 콜라주","감성 수채화"].includes(value));if(p)$("style-preview").src=p;$("style-preview").alt=value+" 참고 이미지";}
-$("style").addEventListener("change",styleChanged);
+function styleChanged(){const value=$("style").value;$("custom-style").classList.toggle("hidden",!["참고 디자인 이미지 기반","사용자 직접 입력"].includes(value));const p=previews[value];$("style-preview").classList.toggle("hidden",!p);$("style-preview").classList.toggle("portrait-reference",["시네마틱","한지 & 아트 콜라주","감성 수채화"].includes(value));if(p)$("style-preview").src=p;$("style-preview").alt=value+" 참고 이미지";const link=$("preview-link");const actual=p&&!["AI 자동 추천","기존 디자인 정체성 유지"].includes(value);link.classList.toggle("hidden",!actual);if(actual)link.href=p;}
+$("style").addEventListener("change",styleChanged);styleChanged();
 function motionChanged(){const none=$("motion").value==="없음";$("effects").querySelectorAll("input").forEach(x=>x.disabled=none);$("play").disabled=none;}
 $("motion").addEventListener("change",motionChanged);
 const fontCards=Array.from(document.querySelectorAll(".font-card"));
@@ -71,7 +72,7 @@ function makePrompt(){
 
 [디자인 및 모션 설계]
 5. 표지, 성경 본문, 핵심 대지, 인용, 이미지 중심 장면, 적용·결론에 일관된 디자인 시스템을 적용한다. 색상, 타이포그래피, 여백, 정렬, 시각적 위계와 배경을 통일한다.
-${get("style")==="시네마틱"?"- 시네마틱 스타일: 영화 스틸처럼 사실적인 풀블리드 사진, 딥 블루·청록 계열과 명암 대비, 자연광 및 깊이감, 절제된 흰색 대형 타이포그래피, 가는 선과 원형 그래픽, 사진의 조용한 여백에 본문을 배치한다. 서로 다른 장면을 사용하며 참고 디자인의 문구나 로고를 복제하지 않는다.":get("style")==="한지 & 아트 콜라주"?"- 한지 & 아트 콜라주 스타일: 한지·거친 종이·직물과 같은 실제 질감이 느껴지는 레이어, 직사각형 컬러 페이퍼 조각, 사진에서 오려낸 자연 풍경·인물·오브젝트의 콜라주, 흰색의 넓은 여백과 비대칭적 편집 구성을 사용한다. 참고 디자인의 소재와 배치를 그대로 복제하지 않고 원본 설교에 맞는 독자적인 콜라주를 제작한다.":""}
+${buildRenewalStyleLock(get("style"))}
 ${get("font").trim()?"- 지정 서체("+get("font").trim()+")를 제목·본문에 우선 적용한다. 첨부한 폰트 파일과 필요한 굵기를 확인하고, 서체를 사용할 수 없으면 사용자에게 파일 제공을 요청하거나 대체 서체를 승인받는다. PPTX의 텍스트는 편집 가능하게 유지하며 HTML의 글꼴은 이용 조건이 허용하는 경우에만 로컬 또는 내장 리소스로 포함한다. 임의로 다른 서체를 사용하는 경우에는 반드시 보고한다.":"- 원본과 디자인에 어울리는 가독성 높은 한글 서체를 선정하고 제목·본문의 글자 굵기와 크기를 일관되게 관리한다."}
 6. 예배당 뒤쪽에서도 읽을 수 있는 글자 크기, 충분한 대비와 안전 여백을 확보한다. 본문을 지나치게 작게 배치하지 말고 선택된 범위 안에서 분할한다. 성경 시대 및 지리 삽화는 역사적·지리적으로 적절한 시각 자료를 사용한다.
 7. 선택한 모션 강도와 효과를 메시지 전달을 돕는 방향으로만 적용한다. 모션 없음이면 전환·개체 애니메이션을 넣지 않는다. 효과 지원 여부를 확인하고 구현할 수 없는 효과는 구현했다고 주장하지 말고 대체 방법과 변경 사항을 보고한다. 움직임이 청중의 시선을 방해하거나 성경 본문을 가리지 않게 한다.
