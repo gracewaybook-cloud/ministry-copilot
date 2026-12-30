@@ -121,24 +121,24 @@ const lockRules = `[미리보기 재현 및 삽화 스타일 잠금]
 - 삽화는 글자 없는 개별 이미지로 생성하고 제목·본문·성경구절·도표·번호는 별도의 편집 가능한 요소로 배치한다. 필요한 슬라이드에만 새 이미지를 생성한다. 첫 대표 삽화의 화풍·인물 외형이 승인/확정되면 후속 이미지 생성 도구가 지원할 경우 직접 참조 이미지로 반복 전달한다. 동일 인물의 체형·얼굴·머리·의상·색상은 유지하되 장면과 행동은 반복하지 않는다.
 - 원본 보존 및 모션 없음/선택 효과/강도 설정이 스타일 예시의 모션 권장보다 우선한다. 실제 지원되는 효과만 구현한다.
 - 개요에 각 슬라이드의 대응 레이아웃 ID, 제목·본문·이미지 영역 좌표와 크기, 장면별 삽화 프롬프트를 정한다. 최종 렌더링에서 미리보기와 팔레트, 면 분할, 크롭, 제목 위계, 여백, 삽화 일관성을 장마다 비교하고 수정한다. 검증하지 않은 일치율을 주장하지 않는다.`;
-function formatProfile(name,g,includeMotion=true) {
+function formatProfile(name,g,includeMotion=true,designOnly=false) {
  return `[스타일 고정 지침 — ${name}]
 ${g.source?'기존 제작 지침 활용: '+g.source+'\n':''}
 1. 고정 디자인 시스템
 ${g.system}
 2. 레이아웃 카탈로그 (원문의 흐름과 용도에 맞는 판형만 선택)
 ${g.layouts}
-3. 삽화·이미지 불변 프롬프트 (모든 이미지 생성 호출에 그대로 반복)
+${designOnly?"3. 이미지 처리: 별도 삽화 사용 방식 및 선택 화풍을 최우선 적용한다.":`3. 삽화·이미지 불변 프롬프트 (모든 이미지 생성 호출에 그대로 반복)
 ${g.image}
 4. 네거티브 프롬프트 (모든 이미지 생성 호출에 그대로 반복)
-${g.negative}
+${g.negative}`}
 ${includeMotion?'5. 권장 모션 (사용자가 고른 강도·효과 범위 내에서만 적용)\n'+g.motion:''}`;
 }
-export function buildRenewalStyleLock(name) {
+export function buildRenewalStyleLock(name,{designOnly=false}={}) {
  const g=RENEWAL_STYLE_GUIDES[name];
  if(!g) throw Error("지원하지 않는 디자인: "+name);
- const auto=name==="AI 자동 추천" ? "\n\n[자동 추천 후보 — 아래 10개 중 원본에 맞는 하나만 선택하고 해당 프로필을 적용]\n"+Object.entries(RENEWAL_STYLE_GUIDES).filter(([k])=>!["AI 자동 추천","기존 디자인 정체성 유지","참고 디자인 이미지 기반","사용자 직접 입력"].includes(k)).map(([k,v])=>formatProfile(k,v)).join("\n\n") : "";
- return formatProfile(name,g)+auto+"\n\n"+lockRules;
+ const auto=name==="AI 자동 추천" ? "\n\n[자동 추천 후보 — 아래 10개 중 원본에 맞는 하나만 선택하고 해당 프로필을 적용]\n"+Object.entries(RENEWAL_STYLE_GUIDES).filter(([k])=>!["AI 자동 추천","기존 디자인 정체성 유지","참고 디자인 이미지 기반","사용자 직접 입력"].includes(k)).map(([k,v])=>formatProfile(k,v,true,designOnly)).join("\n\n") : "";
+ return formatProfile(name,g,true,designOnly)+auto+"\n\n"+(designOnly?"[미리보기 재현]\n- 미리보기의 팔레트, 면 분할, 제목 위치, 여백 및 가독성을 충실히 적용한다. 원본 보호 설정과 별도 삽화 사용 방식·선택 화풍이 예시 디자인에 포함된 이미지 관련 지시보다 우선한다. 원문과 실제 자료를 임의로 추가·삭제하지 않는다.":lockRules);
 }
 export const addedMakerStyles=[
  {id:"renewalCinematicFull",name:"시네마틱",tag:"완성 스타일 13 · 영화적 사진",guide:"시네마틱",prompt:RENEWAL_STYLE_GUIDES["시네마틱"].system},
