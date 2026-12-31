@@ -1,9 +1,11 @@
+import {profilePlugin} from "./profile-tools.mjs";
 import { build } from "esbuild";
 import { fileURLToPath } from "node:url";
 
 const settings = {
   absWorkingDir: fileURLToPath(new URL("..", import.meta.url)),
   bundle: true,
+  plugins: [profilePlugin],
   format: "esm",
   jsx: "automatic",
   minify: true,

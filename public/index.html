@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#321f25">
-<meta name="description" content="설교 준비 프롬프트, 목회 컨텐츠 스튜디오, 목회 에이전트 스튜디오를 한곳에서 여는 목회 코파일럿 스튜디오">
+<meta name="description" content="설교 준비 프롬프트, 목회 콘텐츠 스튜디오, 목회 에이전트 스튜디오를 한곳에서 여는 목회 코파일럿 스튜디오">
 <title>목회 코파일럿 스튜디오</title>
-<link rel="stylesheet" href="style.css?v=quiz-race">
+<link rel="stylesheet" href="style.css?v=weekly-22">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -29,12 +29,24 @@
 </header>
 <main class="shell">
   <section class="hero" aria-labelledby="title">
+    <div class="intro">
     <h1 id="title">목회 코파일럿 스튜디오</h1>
     <p class="english-title" lang="en">Ministry Copilot Studio</p>
     <p>설교 준비부터 목회 콘텐츠 제작과 성경 연구까지, 필요한 도구를 열어 보세요.</p>
     <div class="install-row">
       <button class="install-button" id="install-button" type="button" aria-describedby="install-status">바탕화면 바로가기</button>
       <span id="install-status" role="status">Chrome에서 설치하면 Chrome 앱으로 바로 실행할 수 있습니다.</span>
+    </div>
+    </div>
+    <div class="quick">
+      <button type="button" class="install-button" id="start" aria-haspopup="dialog" aria-controls="weekly">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18m-12 5 2 2 4-4"/></svg>
+        <span>한 주 목회 준비하기<small>사역 선택 · 도구 및 사용 순서 안내</small></span>
+      </button>
+      <button type="button" class="install-button" id="prefs" aria-haspopup="dialog" aria-controls="profile">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 6 0 0 1 16 0v1"/></svg>
+        <span>나의 목회 정보<small>사역 대상 · 성경 번역본 · 신학적 기준</small></span>
+      </button>
     </div>
   </section>
   <section class="portals" aria-label="연결된 사이트">
@@ -45,7 +57,7 @@
     </a>
     <a class="portal" href="/content/" target="_blank" rel="noopener noreferrer" aria-describedby="content-desc">
       <span class="portal-top"><span class="portal-label">사역 자료 제작</span></span>
-      <h2>목회 컨텐츠 스튜디오</h2>
+      <h2>목회 콘텐츠 스튜디오</h2>
       <p id="content-desc">목회 사역을 위한 삽화, 묵상카드, 인포그래픽, 포스터, 슬라이드 제작을 돕습니다.</p>
     </a>
     <a class="portal" href="/agents/" target="_blank" rel="noopener noreferrer" aria-describedby="studio-desc">
@@ -65,5 +77,24 @@
   <p id="install-instructions"></p>
   <form method="dialog"><button class="install-button" type="submit">확인</button></form>
 </dialog>
-</body>
-</html>
+<dialog id="profile"><form id="save"><h2>나의 목회 정보</h2><label>사역지 <small>(필수)</small><input name="place" placeholder="예: 은혜로교회" required pattern=".*\S.*"></label>
+<label>사역 대상 <small>(필수)</small><input name="audience" placeholder="예: 청년부" required pattern=".*\S.*"></label>
+<label>성경 번역본 <small>(필수)</small><input name="bible" placeholder="예: 개역개정" required pattern=".*\S.*"></label>
+<label>찬송가 <small>(필수)</small><input name="hymnal" placeholder="예: 새찬송가" required pattern=".*\S.*"></label>
+<label>신학적 기준<input name="faith" placeholder="예: 개혁주의·복음주의"></label>
+<label>반드시 참고해야 할 사항<textarea name="notes" rows="3" placeholder="예: 청년들의 학업과 직장 생활을 고려해 주세요."></textarea></label><p>이 브라우저에 저장되며 설교·콘텐츠·에이전트의 프롬프트에 포함됩니다. 외부 AI에 붙여넣기 전에 내용을 확인하세요. 성도 개인정보는 입력하지 마세요. 변경 후 이미 열려 있는 제작기는 새로고침하세요.</p><label><input type="checkbox" name="pause" value="yes"> 프롬프트에 목회 정보 적용하지 않기</label><br><button type="button" id="clear">저장값 삭제</button><button class="primary">저장하기</button></form></dialog>
+<dialog id="weekly" aria-labelledby="weekly-title">
+<h2 id="weekly-title">한 주 목회 준비하기</h2>
+<form id="make">
+<p>이번 주에 어떤 사역을 준비하시나요? 직접 적거나 아래에서 여러 개를 선택하세요.</p>
+<label>준비할 사역<input name="topic" placeholder="예: 중등부 설교 PPT와 소그룹 나눔지 만들기"></label>
+<label>사역 대상 (선택)<input name="audience" placeholder="예: 중등부"></label>
+<div id="choices"></div>
+<div class="actions"><button class="primary">다음 단계</button><button type="button" id="resetTasks">선택 초기화</button><span role="status" id="count"></span></div>
+</form>
+<section id="result" hidden>
+<h3 tabindex="-1" id="guideTitle">추천 사이트와 선택 순서</h3>
+<p id="summary"></p><div id="routes"></div>
+<button id="back">사역 다시 선택하기</button>
+</section></dialog><script src="home.js?v=22" defer></script>
+</body></html>
