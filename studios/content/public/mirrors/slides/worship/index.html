@@ -18,17 +18,21 @@ header{position:absolute;inset:0 0 auto;z-index:1}
 .hero .wrap{margin-block:0}
 .hero small{display:block;font:800 12px/1.4 Arial,sans-serif;color:#ffcd80;letter-spacing:2.2px}
 .hero h1{font-size:clamp(48px,4.25vw,76px);font-weight:900;letter-spacing:-.055em;line-height:1.12;color:white;margin:16px 0 0;-webkit-text-stroke:.012em}
+.hero-heading{display:flex;align-items:flex-end;gap:clamp(18px,4vw,64px)}
+.hero .hero-message{max-width:29ch;margin:0 0 .2em;color:#fff3dd;font-size:clamp(17px,1.65vw,25px);font-weight:700;line-height:1.55;text-shadow:0 1px 5px #072f25}
 .intro{color:#dfeee9;margin:20px 0}
 @media(max-width:700px){
 .hero{min-height:330px;padding:90px 0 25px;background-position:80% center}
 .hero h1{font-size:clamp(31px,9.5vw,49px);margin-top:10px}
 .hero small{font-size:10px;letter-spacing:1.6px}
+.hero-heading{flex-direction:column;align-items:flex-start;gap:12px}
+.hero .hero-message{font-size:16px;margin:0}
 .intro{margin:15px 0}
 header .wrap{height:66px}header a{padding:7px}
 }
 </style>
 <header id="top"><div class="wrap"><i><svg width="18" height="22" viewBox="0 0 18 22" aria-hidden="true"><path d="M9 1V21M2 7H16" stroke="currentColor" stroke-width="3"/></svg></i><strong>Code & Word</strong><a class="right" href="../studio.html" target="_parent">설교·강의 제작기 ↗</a></div></header>
-<section class="hero"><div class="wrap"><small>WORSHIP PROMPT STUDIO</small><h1>주보 한 장에서<br>예배 슬라이드까지</h1></div></section>
+<section class="hero"><div class="wrap"><small>WORSHIP PROMPT STUDIO</small><div class="hero-heading"><h1>주보 한 장에서<br>예배 슬라이드까지</h1><p class="hero-message">예배 순서 슬라이드 제작 힘드셨죠? 이제 주보 한장만 있으면 됩니다.</p></div></div></section>
 <div class="wrap"><p class="intro">예배와 디자인을 고른 뒤 AI 대화창에 주보 원본과 프롬프트를 함께 보내세요.</p>
 <main><form id="options">
 <article><small>01　BULLETIN</small><h2>예배 정보와 주보</h2><p>빈 항목은 주보에서 찾아 반영합니다.</p>
