@@ -2,7 +2,7 @@
   "name": "ministry-copilot",
   "compatibility_date": "2026-12-02",
   "build": {
-    "command": "npm --prefix studios/content ci --no-audit --no-fund && npm --prefix studios/content run build && node scripts/prepare-site.mjs"
+    "command": "npm --prefix studios/content ci --no-audit --no-fund && node scripts/install-worship-assets.mjs && npm --prefix studios/content run build && node scripts/prepare-site.mjs"
   },
   "assets": {
     "directory": "./.deploy",
